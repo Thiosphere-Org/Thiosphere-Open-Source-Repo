@@ -56,183 +56,158 @@ The CERN Open Hardware License (Version 2 - Strongly Reciprocal) ensures that:
 ### 🛠️ Getting Started
 
 1. **Review Documentation**: Start with the [Design Document](thiosphere-design-document.md)
-2. **Check Materials**: Review the [Bill of Materials](Bill_of_Materials_v.0.1.csv)
+2. **Check Materials**: Review the [Bill of Materials](src/thiosphere-bom.csv)
 3. **Understand License**: Read the [CERN Open Hardware License](LICENSE.md)
 4. **Start Building**: Follow the Construction Guide below
 
 ## Construction Guide
 
-> **Where these numbers come from.** Every figure below is measured from the final Onshape
-> model *Thiosphere for prints* at `#maxWidth` = 93.700 in (verified 2026-09-12). Where the older
-> [Design Document](thiosphere-design-document.md) or
-> [Bill of Materials v0.1](Bill_of_Materials_v.0.1.csv) disagree, this guide is correct.
+> **Where these numbers come from.** Every figure below comes from the current CAD model, the one in
+> [`src/thiosphere.step`](src/thiosphere.step) (23 December 2026). The full part list is in the
+> [cut list](src/thiosphere-cut-list.md) and the [bill of materials](src/thiosphere-bom.csv). The older
+> [Design Document](thiosphere-design-document.md), [Bill of Materials v0.1](Bill_of_Materials_v.0.1.csv) and
+> `src/thiosphere_0.01.step` describe earlier designs.
+
+> **Before you build.** The cut and joint limits are provisional until one hexagon and one joint have been
+> cut and bolted at full size. The model has no wind or towing load calculation: have an engineer check the
+> fixings before the dome stands outside or travels.
 
 ### At a Glance
 
 | | |
 |---|---|
-| Outer diameter | **93.700 in** (7 ft 9.7 in) |
-| Edge length, outer shell | **18.906 in** |
-| Edge length, inner shell | **16.701 in** |
-| Wall thickness | **5.0 in** — ¼ skin + 1½ rail + 1½ cleat + 1½ rail + ¼ skin |
-| Clear height above the finished floor, at the ridge | **79.829 in** |
-| Floor deck | 12-sided, 88.543 × 91.773 in |
-| Modules | **23** |
+| Length, door end to door end | 94 15/16 in (2410.6 mm) |
+| Width, side wall to side wall | 92 15/16 in (2361.0 mm) |
+| Height, deck top to crown | 76 3/4 in (1949.3 mm) |
+| Floor deck, length x width | 91 1/2 x 67 3/8 in (2325 x 1712 mm) |
+| Module edge at the joint | 18 7/8 in (480.2 mm) |
+| Wall | 5 in: 1/4 skin, 4 1/2 frame, 1/4 skin |
+| Modules | **22**, plus the floor deck |
+| Weight, wood and plywood only | 699 lb (317 kg) |
+| Heaviest module | 39 lb (18 kg) |
 
-The shape is a truncated icosahedron (32 faces: 20 hexagons, 12 pentagons). It rests on an
-edge, not a face.
+### The Modules
 
-### The 23 Modules
+| Module | Count |
+|---|---:|
+| Plain hexagon | 8 |
+| Door (2 left, 2 right) | 4 |
+| Side wall | 2 |
+| Pentagon, fixed | 2 |
+| Pentagon, awning | 2 |
+| Corner (2 left, 2 right) | 4 |
+| **Total** | **22** |
 
-Only the 22 faces at or above the lower hexagon ring are panels. The 10 faces below are not
-built: types B, C and E extend downward to the deck and take their place.
-
-| Type | Module | Count | How it is made |
-|---|---|---:|---|
-| A | Plain hexagon | 8 | Regular hexagon |
-| B | Door | 4 | Hexagon, two vertical sides extended to the deck |
-| C | Side wall | 2 | Hexagon, two slanted sides extended to the deck |
-| D | Plain pentagon | 4 | Regular pentagon |
-| E | Corner kite | 4 | Pentagon, two sides extended until they meet |
-| FL | Floor deck | 1 | 12-sided, two sheets of ¾ in plywood |
-| | **Total** | **23** | |
+16 modules are bolted to each other. The 4 doors and 2 awnings hang on hinges.
 
 ### What You'll Need
 
-**Materials:**
-- **36** × 2×4 studs, 96 in long — each one is ripped down the centre (includes 8.5% for kerf and end-drop)
-- **16** × 4×8 sheets of ¼ in plywood — outer and inner skins, with 35% for nesting
-- **2** × 4×8 sheets of ¾ in plywood — floor deck
-- Screws, bolts, and casters, a trailer or a levelling plinth — quantities are being re-derived for the current model and are not listed until they are verified
+**Wood**
 
-**Tools:**
-- Table saw with a tilting blade (the bevel is cut during the rip)
-- Compound miter saw
-- Drill/driver
-- Measuring tape and pencil
-- Safety gear (glasses, hearing protection)
+- **56** 2x4 boards, 8 ft long (true size 1 1/2 x 3 1/2 in). 38 are ripped into strips, 18 are cut whole.
+- **20** 4x8 ft sheets of 1/4 in plywood for the 22 outer and 22 inner panels. Careful nesting by hand can save sheets (12 is the minimum by area).
+- **2** 4x8 ft sheets of 3/4 in plywood for the floor deck.
+
+**Screws and bolts**
+
+| Item | Qty |
+|---|---:|
+| M6 x 80 countersunk socket screw, with 3/4 in flange tee nut | 222 of each |
+| #8 x 3 in bugle-head wood screw | 584 |
+| #8 x 3 in trim-head wood screw (sides to each other) | 384 |
+| #8 x 1-1/4 in pan-head wood screw with 9/16 in sealing washer (panels) | 1320 |
+| #6 x 3/4 in stainless flat-head wood screw (hinges) | 120 |
+| #8 x 3 in / #8 x 2 in flat-head deck screw (floor) | 80 / 102 |
+| 1/4 in flat-head structural screw, 3 / 4 / 5 in long | 12 of each |
+| 1/2 x 6-1/2 in hex bolt, lock nut and washers (trailer) | 6 |
+
+**Doors, awnings and water**
+
+10 stainless piano hinges (12 in), 4 gas struts, 2 door latches, 2 floor bolts, 6 turn bars, 2 awning spouts,
+10 lengths of 3/4 in aluminium angle, 42 ft of EPDM bulb seal and 8 ft of sealant joint. Sizes are in the
+[bill of materials](src/thiosphere-bom.csv).
+
+**Tools**
+
+- Table saw with a tilting thin-kerf blade
+- Compound miter saw with a stop block
+- Drill/driver, and a drill press if you have one; 5/16 in bit and 7/8 in Forstner bit
+- Router or chisel for the hinge pockets
+- Bar clamps and ratchet straps, bevel gauge, square, steel rule, level
+- Safety glasses, hearing protection, dust mask
 
 ### Step-by-Step Build
 
-#### 1. Sort Your Stock, Then Rip
+#### 1. Rip the strips
 
-**There are two bevels, not one.**
+A module side is three layers: outer rail, two end cleats, inner rail. There are three strip sections.
+The wide face always goes toward the outer panel.
 
-| Rail sits between | Bevel |
-|---|---:|
-| Hexagon ↔ hexagon | **20.905°** |
-| Hexagon ↔ pentagon | **18.689°** |
+| Side | Blade tilt | Wide / narrow face | Boards to rip | Sides to make |
+|---|---:|---|---:|---:|
+| Hex (between two hexagons) | 20.9° | 2 in / 1 3/8 in (50.0 / 35.5 mm) | 10 | 42 |
+| HexPent (hexagon side of a pentagon joint) | 18.7° | 1 7/8 in / 1 3/8 in (48.3 / 35.4 mm) | 18 | 44 |
+| Pent (pentagon module) | 18.7° | 1 15/16 in / 1 7/16 in (49.2 / 36.3 mm) | 10 | 40 |
 
-- Every 2×4 is ripped down the centre with the blade tilted to the bevel. One pass makes the bevel and two rails.
-- With a ⅛ in kerf, each half is 1.6875 in wide.
-- The bevel is set at the rip, and you cannot re-rip a half. **Decide which bevel each stud's rails need before you rip it.**
-- A hexagon module needs **both** bevels: its edges alternate between hexagon and pentagon neighbours. A pentagon module uses 18.689° on all five edges.
+#### 2. Cut rails and cleats
 
-> ⚠️ **Do not use one averaged bevel of about 19.8°.** It opens a gap of about 5⁄64 in at
-> every joint, and the gaps add up at every corner where three rails meet.
+Both ends of a rail have the same compound cut, mirrored. Lengths are on the sloped edge, outward face.
 
-#### 2. Cut Rails to Length
+| Side | Miter / blade tilt | Outer rail | Inner rail | Cleat |
+|---|---|---|---|---|
+| Hex | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/8 in (454.3 mm) | 4 1/16 in (103.5 mm) |
+| HexPent | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 3 15/16 in (99.7 mm) |
+| Pent | 36° / 0° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 4 in (101.6 mm) |
 
-**Miters:** 30° at hexagon corners, 36° at pentagon corners, 36° at the kite point.
+Doors, side walls, corners and awnings have their own shorter and longer pieces. Their long edges are built
+from pieces stacked and joined, not from one long rail. Take every one of these sizes from the
+[cut list](src/thiosphere-cut-list.md) and check their end cuts against the STEP model.
 
-**Lengths** (long point to long point):
+#### 3. Drill and make the sides
 
-| Rail | Outer shell | Inner shell |
-|---|---:|---:|
-| Plain edges — types A and D, and the edges of B, C and E that are not extended | 18.906 in | 16.701 in |
-| B · door, vertical side | 49.497 in | 48.395 in |
-| B · door, deck sill | 32.747 in | 28.927 in |
-| C · side wall, slanted side | 49.497 in | 49.497 in |
-| C · side wall, deck sill | 68.403 in | 66.198 in |
-| E · corner kite, extended side | 49.497 in | 43.724 in |
+1. Drill the bolt holes (5/16 in, square to the sloped face) and their 7/8 in pockets.
+2. Drill the pilot holes for the cleat screws and the corner screws.
+3. Stack outer rail, two cleats and inner rail; fix each end with #8 x 3 in bugle-head screws. A finished side is 4 1/2 in thick.
 
-**Do not make the inner shell by scaling the outer shell.** The extended sides end on the
-deck, and the deck does not move, so they shrink less than the plain edges or not at all.
-That is why the inner shell has six rail lengths and the outer shell has four.
+#### 4. Build the modules
 
-**Total rail stock:** outer shell 112 rails (240.3 ft), inner shell 112 rails (218.3 ft),
-cleats 224 pieces (63.2 ft) — **521.8 linear ft**.
+1. Lay the sides in a ring on a flat bench, outward faces down. Hexagon frames alternate Hex and HexPent sides.
+2. Clamp each corner shut and drive the #8 x 3 in trim-head screws. Do this before any panel goes on.
+3. Check: a hexagon measures 32 3/4 in (831.8 mm) across the flats, all three ways; a pentagon's five diagonals are 30 9/16 in (777.0 mm).
+4. Fit the outer panels on the bench (not the side walls'). Where a panel laps over the one below, the lap is 1 in. Screw with the washered pan-head screws, at most 6 9/16 in apart.
 
-**Batch your cuts by bevel across all modules**, not module by module.
+#### 5. Build the floor deck
 
-#### 3. Build the Module Frames
+Rim and joists are 2x4 on edge; the finished deck is 4 1/4 in thick. Set it on the trailer (bolted) or on
+2x4 skids, then lay the two 3/4 in plywood halves.
 
-1. Build each module frame flat
-2. Join the rails at the miters and check each angle
-3. Use GRK screws to secure joints
-4. Join the outer and inner rails with the cleat layer. This sets the 5.0 in wall
-5. Dry-fit neighbouring modules before you fix them
+#### 6. Raise and bolt
 
-#### 4. Assemble on the Deck
+1. Fix the side-wall sole plates to the deck.
+2. Raise bottom to top: side walls, corners, then the hexagons and pentagons above. Brace each one.
+3. Bolt each joint before the next module goes up: 6 bolts per joint, 37 joints. Between two hexagons the bolt heads go in the upper module; between a hexagon and a pentagon, in the hexagon.
+4. Screw the side walls and corners to the deck.
 
-1. Build the floor deck first. It is the plane where every extended side ends
-2. Stand the lower modules (B, C, E) on the deck, then work upward
-3. Use temporary supports to hold modules in place
-4. Work in sections to keep it solid
+#### 7. Doors, awnings, inner panels
 
-**Corner ports:** at each of the four inner corners there is a triangular gap at floor level,
-4.671 in tall × 3.394 in wide. It is a utility port into the wall cavity (it takes 3 in duct
-or a bundled service drop). Close it with a removable cover. Do not fill it.
+1. Let the piano hinges into the wood: 2 per door on the outer edge, 1 per awning on the top edge.
+2. Fit the latches, floor bolts and gas struts. Doors open to 120°, awnings to 90°.
+3. Fit the inner panels from inside. They cover the bolt heads, so they go on last.
 
-#### 5. Add the Panels
+#### 8. Keep water out
 
-**Outer skin — laps shed water:**
-- The panel whose centre is higher laps over the lower one. **Install from the bottom up.**
-- Each lap is 1.5 in, the same as the rail thickness, so it sits fully on the rail of the panel below and you can screw into it.
-- **Cut a capillary break on the underside of every lapping edge:** a ⅛ in wide × ⅛ in deep kerf, 0.5 in in from the edge. Without it, water wicks uphill between the sheets, whatever the lap length.
-- The eight equatorial faces are vertical. Their vertical seams take a gasket or batten, not a lap.
-- The ridge is the one seam with no uphill side. Seal it with a gasket.
-
-**Inner skin:**
-- Cut to fit the inner frame
-
-**Install:**
-1. Sand edges smooth
-2. Apply silicone caulk to frame edges
-3. Press panels into place and secure them with screws around the perimeter
-4. Wipe off excess caulk
-
-#### 6. Weatherproof It
-
-**Seal all joints:**
-- Apply silicone caulk to all exterior joints
-- Pay special attention to panel edges
-- Let it cure for 24 hours
-
-**Apply finish:**
-- Paint or seal all wood surfaces
-- Use exterior-grade paint for outside use
-- Apply multiple coats for durability
+Fit the bulb seal round the doors and awnings, the turned-up aluminium edges and spouts above them, and seal
+the joints listed in the bill of materials. Paint or seal all exposed wood.
 
 ### Pro Tips
 
-- **Batch by bevel**: sort stock and group cuts by bevel, never by module
-- **Take your time**: Precision in cutting angles is key
-- **Test fit**: Dry assemble sections before final assembly
-- **Use jigs**: Create simple jigs to hold pieces at correct angles
-- **Work in pairs**: Some assembly steps are easier with help
-- **Check measurements**: Verify each piece before cutting
+- Rip all boards of one section in one go, so the saw is set once
+- Cut one test piece of every kind and check it on its neighbor before you cut the batch
+- Mark every part and module as you make it: left and right pieces are not interchangeable
 
 ### Resources
 
-- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html) - Essential for calculating precise angles
-- [GRK FIN/Trim™ Screws](https://grkfasteners.ca/product/fin-trim-finishing-trim-head-screw/) - Recommended for clean finish
-- [McMaster-Carr Hardware](https://www.mcmaster.com/90273A572/) - For additional fasteners and hardware
-
-### Quick Reference
-
-| | Value |
-|---|---:|
-| Outer diameter | 93.700 in |
-| Edge length, outer / inner | 18.906 / 16.701 in |
-| Bevel, hexagon ↔ hexagon | 20.905° |
-| Bevel, hexagon ↔ pentagon | 18.689° |
-| Miter, hexagon / pentagon / kite point | 30° / 36° / 36° |
-| Ripped half width (⅛ in kerf) | 1.6875 in |
-| Wall thickness | 5.0 in |
-| Modules | 23 |
-| 96 in 2×4 studs | 36 |
-| 4×8 sheets, ¼ in / ¾ in | 16 / 2 |
+- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html)
 
 ## 📁 Project Structure
 
@@ -248,6 +223,9 @@ Thiosphere-Open-Source-Repo/
 ├── thiosphere-design-document.md # Complete design documentation
 ├── Bill_of_Materials_v.0.1.csv  # Materials list
 ├── src/                         # Source files
+│   ├── thiosphere.step          # STEP
+│   ├── thiosphere-cut-list.md
+│   ├── thiosphere-bom.csv
 │   ├── thiosphere_0.01.step     # CAD model (STEP format)
 │   └── thiosphere-fine.stl      # 3D model (STL format)
 ├── _media/                      # Images and media
@@ -280,7 +258,7 @@ This project is licensed under the **CERN Open Hardware License Version 2 - Stro
 
 - **Website**: [https://thiosphere.org](https://thiosphere.org)
 - **Design Document**: [thiosphere-design-document.md](thiosphere-design-document.md)
-- **Bill of Materials**: [Bill_of_Materials_v.0.1.csv](Bill_of_Materials_v.0.1.csv)
+- **Bill of Materials**: [thiosphere-bom.csv](src/thiosphere-bom.csv)
 - **CAD Models**: [src/](src/)
 
 ## 🙏 Acknowledgments

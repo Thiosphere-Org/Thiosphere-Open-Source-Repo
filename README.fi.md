@@ -56,183 +56,158 @@ CERN Open Hardware License (Version 2 - Vahvasti Vastavuoroinen) varmistaa, ett�
 ### 🛠️ Aloittaminen
 
 1. **Tarkista Dokumentaatio**: Aloita [Suunnitteludokumentista](thiosphere-design-document.md)
-2. **Tarkista Materiaalit**: Tarkista [Materiaalilista](Bill_of_Materials_v.0.1.csv)
+2. **Tarkista Materiaalit**: Tarkista [Materiaalilista](src/thiosphere-bom.csv)
 3. **Ymmärrä Lisenssi**: Lue [CERN Open Hardware License](LICENSE.md)
 4. **Aloita Rakentaminen**: Seuraa Rakennusopasta alla
 
 ## Rakennusopas
 
-> **Mistä luvut tulevat.** Kaikki alla olevat arvot on mitattu lopullisesta Onshape-mallista
-> *Thiosphere for prints* arvolla `#maxWidth` = 93,700 in (tarkistettu 2026-09-12). Jos vanhempi
-> [suunnitteludokumentti](thiosphere-design-document.md) tai
-> [materiaaliluettelo v0.1](Bill_of_Materials_v.0.1.csv) poikkeaa, tämä opas on oikea.
+> **Mistä luvut tulevat.** Kaikki alla olevat arvot ovat peräisin nykyisestä CAD-mallista, joka on tiedostossa
+> [`src/thiosphere.step`](src/thiosphere.step) (23. joulukuuta 2026). Täydellinen osaluettelo on
+> [katkaisuluettelossa](src/thiosphere-cut-list.md) ja [materiaaliluettelossa](src/thiosphere-bom.csv). Vanhempi
+> [suunnitteludokumentti](thiosphere-design-document.md), [materiaaliluettelo v0.1](Bill_of_Materials_v.0.1.csv) ja
+> `src/thiosphere_0.01.step` kuvaavat aiempia suunnitelmia.
+
+> **Ennen kuin rakennat.** Sahausten ja liitosten raja-arvot ovat alustavia, kunnes yksi kuusikulmio ja yksi liitos on
+> sahattu ja pultattu täydessä koossa. Mallille ei ole tehty tuuli- eikä hinauskuormalaskelmaa: anna insinöörin tarkistaa
+> kiinnitykset ennen kuin kupoli jätetään ulos tai sitä kuljetetaan.
 
 ### Lyhyesti
 
 | | |
 |---|---|
-| Ulkohalkaisija | **93,700 in** (7 ft 9,7 in) |
-| Särmän pituus, ulkokuori | **18,906 in** |
-| Särmän pituus, sisäkuori | **16,701 in** |
-| Seinän paksuus | **5,0 in** — ¼ levy + 1½ rima + 1½ kappale + 1½ rima + ¼ levy |
-| Vapaa korkeus valmiin lattian yläpuolella, harjalla | **79,829 in** |
-| Lattiataso | 12-kulmainen, 88,543 × 91,773 in |
-| Moduulit | **23** |
+| Pituus, ovipäädystä ovipäätyyn | 94 15/16 in (2410.6 mm) |
+| Leveys, sivuseinästä sivuseinään | 92 15/16 in (2361.0 mm) |
+| Korkeus, lattiatason yläpinnasta lakeen | 76 3/4 in (1949.3 mm) |
+| Lattiataso, pituus x leveys | 91 1/2 x 67 3/8 in (2325 x 1712 mm) |
+| Moduulin särmä liitoksessa | 18 7/8 in (480.2 mm) |
+| Seinä | 5 in: 1/4 levy, 4 1/2 kehys, 1/4 levy |
+| Moduulit | **22**, lisäksi lattiataso |
+| Paino, vain puu ja vaneri | 699 lb (317 kg) |
+| Painavin moduuli | 39 lb (18 kg) |
 
-Muoto on katkaistu ikosaedri (32 tahkoa: 20 kuusikulmiota, 12 viisikulmiota). Se lepää
-särmän, ei tahkon, varassa.
+### Moduulit
 
-### 23 Moduulia
+| Moduuli | Määrä |
+|---|---:|
+| Tavallinen kuusikulmio | 8 |
+| Ovi (2 vasenta, 2 oikeaa) | 4 |
+| Sivuseinä | 2 |
+| Viisikulmio, kiinteä | 2 |
+| Viisikulmio, yläsaranoitu ikkuna | 2 |
+| Kulma (2 vasenta, 2 oikeaa) | 4 |
+| **Yhteensä** | **22** |
 
-Vain ne 22 tahkoa, jotka ovat alemman kuusikulmiorenkaan korkeudella tai sen yläpuolella, ovat paneeleja.
-Alapuolen 10 tahkoa ei rakenneta: tyypit B, C ja E jatkuvat lattiatasoon asti ja korvaavat ne.
-
-| Tyyppi | Moduuli | Määrä | Miten se tehdään |
-|---|---|---:|---|
-| A | Tavallinen kuusikulmio | 8 | Säännöllinen kuusikulmio |
-| B | Ovi | 4 | Kuusikulmio, kaksi pystysivua jatkettu lattiatasoon |
-| C | Sivuseinä | 2 | Kuusikulmio, kaksi vinoa sivua jatkettu lattiatasoon |
-| D | Tavallinen viisikulmio | 4 | Säännöllinen viisikulmio |
-| E | Kulmaleija | 4 | Viisikulmio, kaksi sivua jatkettu, kunnes ne kohtaavat |
-| FL | Lattiataso | 1 | 12-kulmainen, kaksi ¾ in vanerilevyä |
-| | **Yhteensä** | **23** | |
+16 moduulia pultataan toisiinsa. 4 ovea ja 2 yläsaranoitua ikkunaa riippuvat saranoilla.
 
 ### Mitä Tarvitset
 
-**Materiaalit:**
-- **36** × 2×4-runkopuuta, 96 in pitkiä — jokainen halkaistaan keskeltä (sisältää 8,5% sahausrakoa ja hukkapaloja varten)
-- **16** × 4×8-levyä ¼ in vaneria — ulko- ja sisäverhous, 35% sijoittelun hukkaa varten
-- **2** × 4×8-levyä ¾ in vaneria — lattiataso
-- Ruuvit, pultit sekä pyörät, peräkärry tai tasausalusta — määriä lasketaan uudelleen nykyiselle mallille, eikä niitä ilmoiteta ennen tarkistusta
+**Puutavara**
 
-**Työkalut:**
-- Pöytäsirkkeli kallistettavalla terällä (viiste sahataan halkaisussa)
-- Katkaisu- ja jiirisaha
-- Porakone/ruuvinväännin
-- Mittanauha ja kynä
-- Suojavarusteet (lasit, kuulosuojaimet)
+- **56** 2x4-runkopuuta, 8 ft pitkiä (todellinen koko 1 1/2 x 3 1/2 in). 38 halkaistaan rimoiksi, 18 katkotaan kokonaisina.
+- **20** 4x8 ft -levyä 1/4 in vaneria 22 ulko- ja 22 sisäpaneelia varten. Huolellinen käsin sijoittelu voi säästää levyjä (12 on pinta-alan mukainen vähimmäismäärä).
+- **2** 4x8 ft -levyä 3/4 in vaneria lattiatasoa varten.
+
+**Ruuvit ja pultit**
+
+| Tarvike | Määrä |
+|---|---:|
+| M6 x 80 uppokantainen kuusiokoloruuvi ja 3/4 in laipallinen iskumutteri | 222 kumpaakin |
+| #8 x 3 in trumpettikantainen puuruuvi | 584 |
+| #8 x 3 in pienikantainen puuruuvi (sivut toisiinsa) | 384 |
+| #8 x 1-1/4 in kupukantainen puuruuvi ja 9/16 in tiivistealuslevy (paneelit) | 1320 |
+| #6 x 3/4 in ruostumaton uppokantainen puuruuvi (saranat) | 120 |
+| #8 x 3 in / #8 x 2 in uppokantainen terassiruuvi (lattia) | 80 / 102 |
+| 1/4 in uppokantainen rakenneruuvi, pituus 3 / 4 / 5 in | 12 kutakin |
+| 1/2 x 6-1/2 in kuusiokantapultti, lukkomutteri ja aluslevyt (peräkärry) | 6 |
+
+**Ovet, yläsaranoidut ikkunat ja vesi**
+
+10 ruostumatonta pianosaranaa (12 in), 4 kaasujousta, 2 ovisalpaa, 2 lattiasalpaa, 6 kääntösalpaa, 2 ikkunoiden vedenheitintä,
+10 pätkää 3/4 in alumiinikulmalistaa, 42 ft EPDM-putkitiivistettä ja 8 ft massasaumaa. Koot ovat
+[materiaaliluettelossa](src/thiosphere-bom.csv).
+
+**Työkalut**
+
+- Pöytäsirkkeli, jossa kallistettava ohutuurainen terä
+- Katkaisu- ja jiirisaha, jossa pituusvaste
+- Porakone/ruuvinväännin ja pylväsporakone, jos sinulla on sellainen; 5/16 in terä ja 7/8 in Forstner-terä
+- Yläjyrsin tai taltta saranasyvennyksiin
+- Puristimet ja räikkäliinat, viistemitta, suorakulma, teräsviivain, vesivaaka
+- Suojalasit, kuulosuojaimet, pölynaamari
 
 ### Rakentaminen Vaihe Vaiheelta
 
-#### 1. Lajittele Puutavara, Halkaise Sitten
+#### 1. Halkaise rimat
 
-**Viistekulmia on kaksi, ei yksi.**
+Moduulin sivussa on kolme kerrosta: ulkorima, kaksi päätykappaletta, sisärima. Rimaprofiileja on kolme.
+Leveä pinta tulee aina ulkopaneelia vasten.
 
-| Rima on välissä | Viiste |
-|---|---:|
-| Kuusikulmio ↔ kuusikulmio | **20,905°** |
-| Kuusikulmio ↔ viisikulmio | **18,689°** |
+| Sivu | Terän kallistus | Leveä / kapea pinta | Halkaistavat runkopuut | Tehtävät sivut |
+|---|---:|---|---:|---:|
+| Hex (kahden kuusikulmion välissä) | 20.9° | 2 in / 1 3/8 in (50.0 / 35.5 mm) | 10 | 42 |
+| HexPent (viisikulmioliitoksen kuusikulmion puoli) | 18.7° | 1 7/8 in / 1 3/8 in (48.3 / 35.4 mm) | 18 | 44 |
+| Pent (viisikulmiomoduuli) | 18.7° | 1 15/16 in / 1 7/16 in (49.2 / 36.3 mm) | 10 | 40 |
 
-- Jokainen 2×4 halkaistaan keskeltä terä viistekulmaan kallistettuna. Yksi sahaus tekee viisteen ja kaksi rimaa.
-- ⅛ in sahausraolla kumpikin puolikas on 1,6875 in leveä.
-- Viiste määräytyy halkaisussa, eikä puolikasta voi halkaista uudelleen. **Päätä ennen halkaisua, mitä viistettä kunkin runkopuun rimat tarvitsevat.**
-- Kuusikulmiomoduuli tarvitsee **molemmat** viisteet: sen särmien naapurit vuorottelevat kuusikulmion ja viisikulmion välillä. Viisikulmiomoduulin kaikissa viidessä särmässä on 18,689°.
+#### 2. Katkaise rimat ja kappaleet
 
-> ⚠️ **Älä käytä yhtä noin 19,8°:n keskiarvoviistettä.** Se avaa jokaiseen liitokseen noin 5⁄64 in
-> raon, ja raot kasautuvat jokaisessa kulmassa, jossa kolme rimaa kohtaa.
+Riman molemmissa päissä on sama yhdistelmäsahaus peilikuvana. Pituudet mitataan viistetyltä reunalta, ulospäin olevalta pinnalta.
 
-#### 2. Katkaise Rimat Mittaan
+| Sivu | Jiiri / terän kallistus | Ulkorima | Sisärima | Kappale |
+|---|---|---|---|---|
+| Hex | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/8 in (454.3 mm) | 4 1/16 in (103.5 mm) |
+| HexPent | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 3 15/16 in (99.7 mm) |
+| Pent | 36° / 0° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 4 in (101.6 mm) |
 
-**Jiirit:** 30° kuusikulmion kulmissa, 36° viisikulmion kulmissa, 36° leijan kärjessä.
+Ovissa, sivuseinissä, kulmissa ja yläsaranoiduissa ikkunoissa on omat lyhyemmät ja pidemmät osansa. Niiden pitkät särmät tehdään
+päällekkäin pinotuista ja yhteen liitetyistä paloista, ei yhdestä pitkästä rimasta. Ota jokainen näistä mitoista
+[katkaisuluettelosta](src/thiosphere-cut-list.md) ja tarkista niiden päätysahaukset STEP-mallista.
 
-**Pituudet** (kärjestä kärkeen):
+#### 3. Poraa ja kokoa sivut
 
-| Rima | Ulkokuori | Sisäkuori |
-|---|---:|---:|
-| Tavalliset särmät — tyypit A ja D sekä B:n, C:n ja E:n jatkamattomat särmät | 18,906 in | 16,701 in |
-| B · ovi, pystysivu | 49,497 in | 48,395 in |
-| B · ovi, kynnys | 32,747 in | 28,927 in |
-| C · sivuseinä, vino sivu | 49,497 in | 49,497 in |
-| C · sivuseinä, kynnys | 68,403 in | 66,198 in |
-| E · kulmaleija, jatkettu sivu | 49,497 in | 43,724 in |
+1. Poraa pultinreiät (5/16 in, kohtisuoraan viistettyyn pintaan) ja niiden 7/8 in upotukset.
+2. Poraa esireiät kappaleiden ruuveille ja kulmaruuveille.
+3. Pinoa ulkorima, kaksi kappaletta ja sisärima; kiinnitä kumpikin pää #8 x 3 in trumpettikantaisilla ruuveilla. Valmis sivu on 4 1/2 in paksu.
 
-**Älä tee sisäkuorta skaalaamalla ulkokuorta.** Jatketut sivut päättyvät lattiatasoon, eikä
-lattiataso liiku, joten ne lyhenevät vähemmän kuin tavalliset särmät tai eivät lainkaan. Siksi
-sisäkuoressa on kuusi rimapituutta ja ulkokuoressa neljä.
+#### 4. Rakenna moduulit
 
-**Rimaa yhteensä:** ulkokuori 112 rimaa (240,3 ft), sisäkuori 112 rimaa (218,3 ft),
-kappaleet 224 kpl (63,2 ft) — **521,8 jalkaa**.
+1. Aseta sivut renkaaksi tasaiselle penkille ulkopinnat alaspäin. Kuusikulmiokehyksissä Hex- ja HexPent-sivut vuorottelevat.
+2. Purista jokainen kulma kiinni ja ruuvaa #8 x 3 in pienikantaiset ruuvit. Tee tämä ennen kuin yhtään paneelia kiinnitetään.
+3. Tarkista: kuusikulmion mitta vastakkaisten sivujen välillä on 32 3/4 in (831.8 mm) kaikkiin kolmeen suuntaan; viisikulmion viisi lävistäjää ovat 30 9/16 in (777.0 mm).
+4. Kiinnitä ulkopaneelit penkillä (ei sivuseinien paneeleja). Missä paneeli limittyy alemman päälle, limitys on 1 in. Ruuvaa aluslevyllisillä kupukantaruuveilla enintään 6 9/16 in välein.
 
-**Ryhmittele sahaukset viisteen mukaan kaikkien moduulien yli**, älä moduuli kerrallaan.
+#### 5. Rakenna lattiataso
 
-#### 3. Rakenna Moduulien Kehykset
+Reunapuut ja vasat ovat syrjällään olevia 2x4-puita; valmis lattiataso on 4 1/4 in paksu. Aseta se peräkärryyn (pultattuna) tai
+2x4-jalasten päälle ja asenna sitten kaksi 3/4 in vanerista puolikasta.
 
-1. Rakenna jokainen kehys tasaisella alustalla
-2. Liitä rimat jiireistä ja tarkista jokainen kulma
-3. Kiinnitä liitokset GRK-ruuveilla
-4. Yhdistä ulko- ja sisärimat kappalekerroksella. Se muodostaa 5,0 in seinän
-5. Sovita viereiset moduulit kuivana ennen kiinnitystä
+#### 6. Pystytä ja pulttaa
 
-#### 4. Kokoa Lattiatason Päälle
+1. Kiinnitä sivuseinien alajuoksut lattiatasoon.
+2. Pystytä alhaalta ylöspäin: sivuseinät, kulmat ja sitten niiden yläpuoliset kuusikulmiot ja viisikulmiot. Tue jokainen.
+3. Pulttaa jokainen liitos ennen kuin seuraava moduuli nostetaan ylös: 6 pulttia liitosta kohti, 37 liitosta. Kahden kuusikulmion välissä pultin kannat tulevat ylempään moduuliin; kuusikulmion ja viisikulmion välissä kuusikulmioon.
+4. Ruuvaa sivuseinät ja kulmat lattiatasoon.
 
-1. Rakenna ensin lattiataso. Se on taso, johon jokainen jatkettu sivu päättyy
-2. Nosta alemmat moduulit (B, C, E) lattiatasolle ja etene ylöspäin
-3. Tue moduulit paikalleen väliaikaisilla tuilla
-4. Työskentele osissa, jotta rakenne pysyy tukevana
+#### 7. Ovet, yläsaranoidut ikkunat, sisäpaneelit
 
-**Kulmaläpiviennit:** jokaiseen neljään sisäkulmaan jää lattian tasolle kolmion muotoinen aukko,
-4,671 in korkea × 3,394 in leveä. Se on talotekniikan läpivienti seinän onteloon (siihen mahtuu 3 in
-putki tai kaapelinippu). Sulje se irrotettavalla kannella. Älä täytä sitä.
+1. Upota pianosaranat puuhun: 2 ovea kohti ulkoreunaan, 1 yläsaranoitua ikkunaa kohti yläreunaan.
+2. Asenna salvat, lattiasalvat ja kaasujouset. Ovet aukeavat 120°, yläsaranoidut ikkunat 90°.
+3. Asenna sisäpaneelit sisäpuolelta. Ne peittävät pultin kannat, joten ne tulevat viimeiseksi.
 
-#### 5. Asenna Paneelit
+#### 8. Pidä vesi ulkona
 
-**Ulkoverhous — limitykset ohjaavat veden pois:**
-- Paneeli, jonka keskipiste on ylempänä, limittyy alemman päälle. **Asenna alhaalta ylöspäin.**
-- Jokainen limitys on 1,5 in, sama kuin riman paksuus, joten se lepää kokonaan alemman paneelin riman päällä ja siihen voi ruuvata.
-- **Sahaa kapillaarikatko jokaisen limittyvän reunan alapintaan:** ⅛ in leveä × ⅛ in syvä ura, 0,5 in päässä reunasta. Ilman sitä vesi nousee levyjen väliin kapillaarisesti, oli limitys kuinka pitkä tahansa.
-- Kahdeksan päiväntasaajan tahkoa ovat pystysuoria. Niiden pystysaumoihin tulee tiiviste tai peitelista, ei limitystä.
-- Harja on ainoa sauma, jolla ei ole ylempää puolta. Tiivistä se tiivisteellä.
-
-**Sisäverhous:**
-- Leikkaa sopimaan sisäkehykseen
-
-**Asennus:**
-1. Hio reunat sileiksi
-2. Levitä silikonimassaa kehyksen reunoille
-3. Paina paneelit paikalleen ja ruuvaa ne kiinni koko kehältä
-4. Pyyhi ylimääräinen massa pois
-
-#### 6. Säänsuojaa
-
-**Tiivistä kaikki saumat:**
-- Levitä silikonimassaa kaikkiin ulkosaumoihin
-- Kiinnitä erityistä huomiota paneelien reunoihin
-- Anna kovettua 24 tuntia
-
-**Viimeistele:**
-- Maalaa tai käsittele kaikki puupinnat
-- Käytä ulkomaalia ulkokäytössä
-- Levitä useita kerroksia kestävyyden vuoksi
+Asenna putkitiiviste ovien ja yläsaranoitujen ikkunoiden ympärille sekä ylöspäin käännetyt alumiinireunat ja vedenheittimet niiden yläpuolelle, ja tiivistä
+materiaaliluettelossa mainitut saumat. Maalaa tai käsittele kaikki näkyvillä oleva puu.
 
 ### Ammattilaisvinkit
 
-- **Ryhmittele viisteen mukaan**: lajittele puutavara ja ryhmittele sahaukset viisteen mukaan, ei koskaan moduuleittain
-- **Ota aikaa**: Kulmien tarkkuus on ratkaisevaa
-- **Sovita kuivana**: Kokoa osat kuivana ennen lopullista kokoamista
-- **Käytä jigejä**: Tee yksinkertaisia jigejä, jotka pitävät osat oikeassa kulmassa
-- **Työskentele pareittain**: Jotkin kokoamisvaiheet ovat helpompia avustajan kanssa
-- **Tarkista mitat**: Tarkista jokainen osa ennen sahausta
+- Halkaise saman profiilin kaikki runkopuut kerralla, niin saha säädetään vain kerran
+- Sahaa jokaisesta osatyypistä yksi koekappale ja tarkista se viereistä osaa vasten ennen kuin sahaat koko erän
+- Merkitse jokainen osa ja moduuli sitä mukaa kuin teet sen: vasemmat ja oikeat osat eivät ole keskenään vaihdettavia
 
 ### Resurssit
 
-- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html) - Tarkkojen kulmien laskemiseen
-- [GRK FIN/Trim™ -ruuvit](https://grkfasteners.ca/product/fin-trim-finishing-trim-head-screw/) - Suositellaan siistiin lopputulokseen
-- [McMaster-Carr Hardware](https://www.mcmaster.com/90273A572/) - Lisäkiinnikkeisiin
-
-### Pikaopas
-
-| | Arvo |
-|---|---:|
-| Ulkohalkaisija | 93,700 in |
-| Särmän pituus, ulko / sisä | 18,906 / 16,701 in |
-| Viiste, kuusikulmio ↔ kuusikulmio | 20,905° |
-| Viiste, kuusikulmio ↔ viisikulmio | 18,689° |
-| Jiiri, kuusikulmio / viisikulmio / leijan kärki | 30° / 36° / 36° |
-| Halkaistun puolikkaan leveys (⅛ in rako) | 1,6875 in |
-| Seinän paksuus | 5,0 in |
-| Moduulit | 23 |
-| 2×4-runkopuut, 96 in | 36 |
-| 4×8-levyt, ¼ in / ¾ in | 16 / 2 |
+- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html)
 
 ## 📁 Projektirakenne
 
@@ -248,6 +223,9 @@ Thiosphere-Open-Source-Repo/
 ├── thiosphere-design-document.md # Täydellinen suunnitteludokumentaatio
 ├── Bill_of_Materials_v.0.1.csv  # Materiaalilista
 ├── src/                         # Lähdetiedostot
+│   ├── thiosphere.step          # STEP
+│   ├── thiosphere-cut-list.md
+│   ├── thiosphere-bom.csv
 │   ├── thiosphere_0.01.step     # CAD-malli (STEP-muoto)
 │   └── thiosphere-fine.stl      # 3D-malli (STL-muoto)
 ├── _media/                      # Kuvat ja media
@@ -280,7 +258,7 @@ Tämä projekti on lisensoitu **CERN Open Hardware License Version 2 - Vahvasti 
 
 - **Verkkosivusto**: [https://thiosphere.org](https://thiosphere.org)
 - **Suunnitteludokumentti**: [thiosphere-design-document.md](thiosphere-design-document.md)
-- **Materiaalilista**: [Bill_of_Materials_v.0.1.csv](Bill_of_Materials_v.0.1.csv)
+- **Materiaalilista**: [thiosphere-bom.csv](src/thiosphere-bom.csv)
 - **CAD-mallit**: [src/](src/)
 
 ## 🙏 Kiitokset
