@@ -56,183 +56,158 @@ La Licencia de Hardware Abierto de CERN (Versión 2 - Fuerte Recíproca) asegura
 ### 🛠️ Primeros Pasos
 
 1. **Revisar Documentación**: Comienza con el [Documento de Diseño](thiosphere-design-document.md)
-2. **Verificar Materiales**: Revisa la [Lista de Materiales](Bill_of_Materials_v.0.1.csv)
+2. **Verificar Materiales**: Revisa la [Lista de Materiales](src/thiosphere-bom.csv)
 3. **Entender la Licencia**: Lee la [Licencia de Hardware Abierto de CERN](LICENSE.md)
 4. **Comenzar a Construir**: Sigue la Guía de Construcción abajo
 
 ## Guía de Construcción
 
-> **De dónde salen estas cifras.** Todos los valores de abajo están medidos en el modelo final de
-> Onshape *Thiosphere for prints* con `#maxWidth` = 93.700 in (verificado el 2026-09-12). Donde el antiguo
-> [Documento de Diseño](thiosphere-design-document.md) o la
-> [Lista de Materiales v0.1](Bill_of_Materials_v.0.1.csv) no coincidan, esta guía es la correcta.
+> **De dónde salen estas cifras.** Todos los valores de abajo proceden del modelo CAD actual, el que está en
+> [`src/thiosphere.step`](src/thiosphere.step) (23 de diciembre de 2026). La lista completa de piezas está en la
+> [lista de cortes](src/thiosphere-cut-list.md) y en la [lista de materiales](src/thiosphere-bom.csv). El antiguo
+> [Documento de Diseño](thiosphere-design-document.md), la [Lista de Materiales v0.1](Bill_of_Materials_v.0.1.csv) y
+> `src/thiosphere_0.01.step` describen diseños anteriores.
+
+> **Antes de construir.** Los límites de corte y de unión son provisionales hasta que se hayan cortado y atornillado
+> a tamaño real un hexágono y una unión. El modelo no tiene cálculo de cargas de viento ni de remolque: haz que un ingeniero revise las
+> fijaciones antes de dejar la cúpula a la intemperie o transportarla.
 
 ### De un Vistazo
 
 | | |
 |---|---|
-| Diámetro exterior | **93.700 in** (7 ft 9.7 in) |
-| Longitud de arista, carcasa exterior | **18.906 in** |
-| Longitud de arista, carcasa interior | **16.701 in** |
-| Grosor de pared | **5.0 in** — ¼ revestimiento + 1½ listón + 1½ taco + 1½ listón + ¼ revestimiento |
-| Altura libre sobre el suelo terminado, en la cumbrera | **79.829 in** |
-| Plataforma de suelo | 12 lados, 88.543 × 91.773 in |
-| Módulos | **23** |
+| Longitud, de extremo de puerta a extremo de puerta | 94 15/16 in (2410.6 mm) |
+| Anchura, de pared lateral a pared lateral | 92 15/16 in (2361.0 mm) |
+| Altura, de la cara superior de la plataforma a la coronación | 76 3/4 in (1949.3 mm) |
+| Plataforma de suelo, largo x ancho | 91 1/2 x 67 3/8 in (2325 x 1712 mm) |
+| Arista del módulo en la unión | 18 7/8 in (480.2 mm) |
+| Pared | 5 in: 1/4 revestimiento, 4 1/2 bastidor, 1/4 revestimiento |
+| Módulos | **22**, más la plataforma de suelo |
+| Peso, solo madera y contrachapado | 699 lb (317 kg) |
+| Módulo más pesado | 39 lb (18 kg) |
 
-La forma es un icosaedro truncado (32 caras: 20 hexágonos, 12 pentágonos). Se apoya sobre
-una arista, no sobre una cara.
+### Los Módulos
 
-### Los 23 Módulos
+| Módulo | Cantidad |
+|---|---:|
+| Hexágono simple | 8 |
+| Puerta (2 izquierdas, 2 derechas) | 4 |
+| Pared lateral | 2 |
+| Pentágono, fijo | 2 |
+| Pentágono, ventana proyectante | 2 |
+| Esquina (2 izquierdas, 2 derechas) | 4 |
+| **Total** | **22** |
 
-Solo las 22 caras situadas a la altura del anillo inferior de hexágonos o por encima son paneles. Las 10
-caras de abajo no se construyen: los tipos B, C y E se prolongan hasta la plataforma y ocupan su lugar.
-
-| Tipo | Módulo | Cantidad | Cómo se hace |
-|---|---|---:|---|
-| A | Hexágono simple | 8 | Hexágono regular |
-| B | Puerta | 4 | Hexágono, dos lados verticales prolongados hasta la plataforma |
-| C | Pared lateral | 2 | Hexágono, dos lados inclinados prolongados hasta la plataforma |
-| D | Pentágono simple | 4 | Pentágono regular |
-| E | Cometa de esquina | 4 | Pentágono, dos lados prolongados hasta que se unen |
-| FL | Plataforma de suelo | 1 | 12 lados, dos tableros de contrachapado de ¾ in |
-| | **Total** | **23** | |
+16 módulos van atornillados entre sí. Las 4 puertas y las 2 ventanas proyectantes cuelgan de bisagras.
 
 ### Lo que Necesitarás
 
-**Materiales:**
-- **36** × montantes 2×4 de 96 in — cada uno se corta al hilo por el centro (incluye un 8.5% por corte y despuntes)
-- **16** × tableros 4×8 de contrachapado de ¼ in — revestimientos exterior e interior, con un 35% para el anidado
-- **2** × tableros 4×8 de contrachapado de ¾ in — plataforma de suelo
-- Tornillos, pernos y ruedas, un remolque o un zócalo nivelador — las cantidades se están recalculando para el modelo actual y no se indican hasta estar verificadas
+**Madera**
 
-**Herramientas:**
-- Sierra de mesa con hoja inclinable (el bisel se hace al cortar al hilo)
-- Ingletadora compuesta
-- Taladro atornillador
-- Cinta métrica y lápiz
-- Equipo de seguridad (gafas, protección auditiva)
+- **56** montantes 2x4 de 8 ft de largo (medida real 1 1/2 x 3 1/2 in). 38 se cortan al hilo en listones, 18 se cortan enteros.
+- **20** tableros 4x8 ft de contrachapado de 1/4 in para los 22 paneles exteriores y los 22 interiores. Un anidado cuidadoso a mano puede ahorrar tableros (12 es el mínimo por superficie).
+- **2** tableros 4x8 ft de contrachapado de 3/4 in para la plataforma de suelo.
+
+**Tornillos y pernos**
+
+| Artículo | Cant. |
+|---|---:|
+| Tornillo M6 x 80 de cabeza avellanada con hueco hexagonal, con tuerca de púas con brida de 3/4 in | 222 de cada |
+| Tornillo para madera #8 x 3 in de cabeza de trompeta | 584 |
+| Tornillo para madera #8 x 3 in de cabeza reducida (lados entre sí) | 384 |
+| Tornillo para madera #8 x 1-1/4 in de cabeza alomada con arandela de estanqueidad de 9/16 in (paneles) | 1320 |
+| Tornillo para madera #6 x 3/4 in de acero inoxidable de cabeza plana (bisagras) | 120 |
+| Tornillo para tarima #8 x 3 in / #8 x 2 in de cabeza plana (suelo) | 80 / 102 |
+| Tornillo estructural de cabeza plana de 1/4 in, 3 / 4 / 5 in de largo | 12 de cada |
+| Perno hexagonal de 1/2 x 6-1/2 in, tuerca autoblocante y arandelas (remolque) | 6 |
+
+**Puertas, ventanas proyectantes y agua**
+
+10 bisagras de piano de acero inoxidable (12 in), 4 pistones de gas, 2 pestillos de puerta, 2 pasadores de suelo, 6 retenedores giratorios, 2 desagües de ventana,
+10 tramos de ángulo de aluminio de 3/4 in, 42 ft de junta de burbuja de EPDM y 8 ft de junta de sellador. Las medidas están en la
+[lista de materiales](src/thiosphere-bom.csv).
+
+**Herramientas**
+
+- Sierra de mesa con hoja inclinable de corte fino
+- Ingletadora compuesta con tope
+- Taladro atornillador, y un taladro de columna si lo tienes; broca de 5/16 in y broca Forstner de 7/8 in
+- Fresadora o formón para los rebajes de las bisagras
+- Sargentos y cinchas de trinquete, falsa escuadra, escuadra, regla de acero, nivel
+- Gafas de seguridad, protección auditiva, mascarilla antipolvo
 
 ### Construcción Paso a Paso
 
-#### 1. Clasifica la Madera y Después Corta al Hilo
+#### 1. Corta al hilo los listones
 
-**Hay dos biseles, no uno.**
+Un lado de módulo tiene tres capas: listón exterior, dos tacos de extremo, listón interior. Hay tres secciones de listón.
+La cara ancha siempre va hacia el panel exterior.
 
-| El listón está entre | Bisel |
-|---|---:|
-| Hexágono ↔ hexágono | **20.905°** |
-| Hexágono ↔ pentágono | **18.689°** |
+| Lado | Inclinación de la hoja | Cara ancha / estrecha | Montantes a cortar al hilo | Lados a fabricar |
+|---|---:|---|---:|---:|
+| Hex (entre dos hexágonos) | 20.9° | 2 in / 1 3/8 in (50.0 / 35.5 mm) | 10 | 42 |
+| HexPent (lado hexagonal de una unión con pentágono) | 18.7° | 1 7/8 in / 1 3/8 in (48.3 / 35.4 mm) | 18 | 44 |
+| Pent (módulo pentagonal) | 18.7° | 1 15/16 in / 1 7/16 in (49.2 / 36.3 mm) | 10 | 40 |
 
-- Cada 2×4 se corta al hilo por el centro con la hoja inclinada al ángulo del bisel. Una pasada hace el bisel y dos listones.
-- Con un corte de ⅛ in, cada mitad mide 1.6875 in de ancho.
-- El bisel se fija al cortar al hilo, y una mitad no se puede volver a cortar. **Decide qué bisel necesitan los listones de cada montante antes de cortarlo.**
-- Un módulo hexagonal necesita **los dos** biseles: sus aristas alternan vecinos hexágono y pentágono. Un módulo pentagonal usa 18.689° en sus cinco aristas.
+#### 2. Corta listones y tacos
 
-> ⚠️ **No uses un único bisel promediado de unos 19.8°.** Abre una holgura de unos 5⁄64 in en
-> cada unión, y las holguras se suman en cada esquina donde se juntan tres listones.
+Los dos extremos de un listón tienen el mismo corte compuesto, en espejo. Las longitudes se miden en el borde inclinado, cara exterior.
 
-#### 2. Corta los Listones a Medida
+| Lado | Inglete / inclinación de la hoja | Listón exterior | Listón interior | Taco |
+|---|---|---|---|---|
+| Hex | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/8 in (454.3 mm) | 4 1/16 in (103.5 mm) |
+| HexPent | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 3 15/16 in (99.7 mm) |
+| Pent | 36° / 0° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 4 in (101.6 mm) |
 
-**Ingletes:** 30° en las esquinas de hexágono, 36° en las de pentágono, 36° en la punta de la cometa.
+Las puertas, paredes laterales, esquinas y ventanas proyectantes tienen sus propias piezas más cortas y más largas. Sus aristas largas se forman
+con piezas apiladas y unidas, no con un solo listón largo. Toma cada una de estas medidas de la
+[lista de cortes](src/thiosphere-cut-list.md) y comprueba sus cortes de extremo con el modelo STEP.
 
-**Longitudes** (de punta a punta):
+#### 3. Taladra y monta los lados
 
-| Listón | Carcasa exterior | Carcasa interior |
-|---|---:|---:|
-| Aristas simples — tipos A y D, y las aristas no prolongadas de B, C y E | 18.906 in | 16.701 in |
-| B · puerta, lado vertical | 49.497 in | 48.395 in |
-| B · puerta, solera | 32.747 in | 28.927 in |
-| C · pared lateral, lado inclinado | 49.497 in | 49.497 in |
-| C · pared lateral, solera | 68.403 in | 66.198 in |
-| E · cometa de esquina, lado prolongado | 49.497 in | 43.724 in |
+1. Taladra los agujeros de los pernos (5/16 in, a escuadra con la cara inclinada) y sus cajeados de 7/8 in.
+2. Taladra los agujeros piloto para los tornillos de los tacos y los tornillos de esquina.
+3. Apila listón exterior, dos tacos y listón interior; fija cada extremo con tornillos #8 x 3 in de cabeza de trompeta. Un lado terminado mide 4 1/2 in de grosor.
 
-**No hagas la carcasa interior escalando la exterior.** Los lados prolongados terminan en la
-plataforma, y la plataforma no se mueve, así que se acortan menos que las aristas simples o nada en
-absoluto. Por eso la carcasa interior tiene seis longitudes de listón y la exterior cuatro.
+#### 4. Construye los módulos
 
-**Listón total:** carcasa exterior 112 listones (240.3 ft), carcasa interior 112 listones (218.3 ft),
-tacos 224 piezas (63.2 ft) — **521.8 ft lineales**.
+1. Coloca los lados en anillo sobre un banco plano, con las caras exteriores hacia abajo. Los bastidores hexagonales alternan lados Hex y HexPent.
+2. Cierra cada esquina con un sargento y mete los tornillos #8 x 3 in de cabeza reducida. Hazlo antes de colocar cualquier panel.
+3. Comprueba: un hexágono mide 32 3/4 in (831.8 mm) entre caras, en las tres direcciones; las cinco diagonales de un pentágono miden 30 9/16 in (777.0 mm).
+4. Coloca los paneles exteriores en el banco (no los de las paredes laterales). Donde un panel solapa sobre el de abajo, el solape es de 1 in. Atornilla con los tornillos de cabeza alomada con arandela, separados como máximo 6 9/16 in.
 
-**Agrupa los cortes por bisel en todos los módulos**, no módulo por módulo.
+#### 5. Construye la plataforma de suelo
 
-#### 3. Construye los Bastidores de los Módulos
+El marco perimetral y las viguetas son 2x4 de canto; la plataforma terminada tiene 4 1/4 in de grosor. Ponla sobre el remolque (atornillada) o sobre
+patines de 2x4 y después coloca las dos mitades de contrachapado de 3/4 in.
 
-1. Construye cada bastidor en plano
-2. Une los listones por los ingletes y comprueba cada ángulo
-3. Asegura las uniones con tornillos GRK
-4. Une los listones exteriores e interiores con la capa de tacos. Esta fija la pared de 5.0 in
-5. Presenta en seco los módulos vecinos antes de fijarlos
+#### 6. Levanta y atornilla
 
-#### 4. Monta sobre la Plataforma
+1. Fija a la plataforma las soleras de las paredes laterales.
+2. Levanta de abajo arriba: paredes laterales, esquinas y después los hexágonos y pentágonos de encima. Apuntala cada uno.
+3. Atornilla cada unión antes de subir el siguiente módulo: 6 pernos por unión, 37 uniones. Entre dos hexágonos, las cabezas de los pernos van en el módulo superior; entre un hexágono y un pentágono, en el hexágono.
+4. Atornilla las paredes laterales y las esquinas a la plataforma.
 
-1. Construye primero la plataforma de suelo. Es el plano donde termina cada lado prolongado
-2. Coloca los módulos inferiores (B, C, E) sobre la plataforma y avanza hacia arriba
-3. Usa soportes temporales para sujetar los módulos
-4. Trabaja por secciones para que quede firme
+#### 7. Puertas, ventanas proyectantes, paneles interiores
 
-**Pasos de esquina:** en cada una de las cuatro esquinas interiores queda un hueco triangular a ras de
-suelo, de 4.671 in de alto × 3.394 in de ancho. Es un paso de instalaciones hacia la cámara de la pared
-(admite un conducto de 3 in o un mazo de cables). Ciérralo con una tapa desmontable. No lo rellenes.
+1. Encastra las bisagras de piano en la madera: 2 por puerta en el borde exterior, 1 por ventana proyectante en el borde superior.
+2. Coloca los pestillos, los pasadores de suelo y los pistones de gas. Las puertas abren hasta 120°, las ventanas proyectantes hasta 90°.
+3. Coloca los paneles interiores desde dentro. Cubren las cabezas de los pernos, así que van al final.
 
-#### 5. Coloca los Paneles
+#### 8. Que no entre el agua
 
-**Revestimiento exterior — los solapes evacuan el agua:**
-- El panel cuyo centro está más alto solapa sobre el más bajo. **Instala de abajo arriba.**
-- Cada solape mide 1.5 in, igual que el grosor del listón, así que apoya por completo en el listón del panel de abajo y se puede atornillar en él.
-- **Haz un corte anticapilar en la cara inferior de cada borde que solapa:** una ranura de ⅛ in de ancho × ⅛ in de profundidad, a 0.5 in del borde. Sin ella, el agua sube entre los tableros por capilaridad, sea cual sea el solape.
-- Las ocho caras ecuatoriales son verticales. Sus juntas verticales llevan junta de estanqueidad o tapajuntas, no solape.
-- La cumbrera es la única junta sin lado más alto. Séllala con una junta de estanqueidad.
-
-**Revestimiento interior:**
-- Corta a medida del bastidor interior
-
-**Instalación:**
-1. Lija los bordes
-2. Aplica silicona en los bordes del bastidor
-3. Presiona los paneles en su sitio y atorníllalos por todo el perímetro
-4. Limpia el exceso de silicona
-
-#### 6. Impermeabiliza
-
-**Sella todas las juntas:**
-- Aplica silicona en todas las juntas exteriores
-- Presta especial atención a los bordes de los paneles
-- Deja curar 24 horas
-
-**Aplica el acabado:**
-- Pinta o sella todas las superficies de madera
-- Usa pintura de exterior para uso a la intemperie
-- Aplica varias capas para mayor durabilidad
+Coloca la junta de burbuja alrededor de las puertas y ventanas proyectantes, los bordes de aluminio vueltos hacia arriba y los desagües encima de ellas, y sella
+las uniones indicadas en la lista de materiales. Pinta o sella toda la madera expuesta.
 
 ### Consejos Profesionales
 
-- **Agrupa por bisel**: clasifica la madera y agrupa los cortes por bisel, nunca por módulo
-- **Tómate tu tiempo**: La precisión en los ángulos es clave
-- **Prueba el ajuste**: Monta en seco las secciones antes del montaje final
-- **Usa plantillas**: Haz plantillas sencillas para sujetar las piezas en el ángulo correcto
-- **Trabaja en pareja**: Algunos pasos son más fáciles con ayuda
-- **Comprueba las medidas**: Verifica cada pieza antes de cortar
+- Corta al hilo todos los montantes de una misma sección de una vez, para ajustar la sierra una sola vez
+- Corta una pieza de prueba de cada tipo y compruébala con su vecina antes de cortar la serie
+- Marca cada pieza y módulo a medida que los fabricas: las piezas izquierdas y derechas no son intercambiables
 
 ### Recursos
 
-- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html) - Para calcular ángulos precisos
-- [Tornillos GRK FIN/Trim™](https://grkfasteners.ca/product/fin-trim-finishing-trim-head-screw/) - Recomendados para un acabado limpio
-- [McMaster-Carr Hardware](https://www.mcmaster.com/90273A572/) - Para herrajes y fijaciones adicionales
-
-### Referencia Rápida
-
-| | Valor |
-|---|---:|
-| Diámetro exterior | 93.700 in |
-| Longitud de arista, exterior / interior | 18.906 / 16.701 in |
-| Bisel, hexágono ↔ hexágono | 20.905° |
-| Bisel, hexágono ↔ pentágono | 18.689° |
-| Inglete, hexágono / pentágono / punta de cometa | 30° / 36° / 36° |
-| Ancho de media pieza (corte de ⅛ in) | 1.6875 in |
-| Grosor de pared | 5.0 in |
-| Módulos | 23 |
-| Montantes 2×4 de 96 in | 36 |
-| Tableros 4×8, ¼ in / ¾ in | 16 / 2 |
+- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html)
 
 ## 📁 Estructura del Proyecto
 
@@ -248,6 +223,9 @@ Thiosphere-Open-Source-Repo/
 ├── thiosphere-design-document.md # Documentación completa de diseño
 ├── Bill_of_Materials_v.0.1.csv  # Lista de materiales
 ├── src/                         # Archivos fuente
+│   ├── thiosphere.step          # STEP
+│   ├── thiosphere-cut-list.md
+│   ├── thiosphere-bom.csv
 │   ├── thiosphere_0.01.step     # Modelo CAD (formato STEP)
 │   └── thiosphere-fine.stl      # Modelo 3D (formato STL)
 ├── _media/                      # Imágenes y medios
@@ -280,7 +258,7 @@ Este proyecto está licenciado bajo la **Licencia de Hardware Abierto de CERN Ve
 
 - **Sitio Web**: [https://thiosphere.org](https://thiosphere.org)
 - **Documento de Diseño**: [thiosphere-design-document.md](thiosphere-design-document.md)
-- **Lista de Materiales**: [Bill_of_Materials_v.0.1.csv](Bill_of_Materials_v.0.1.csv)
+- **Lista de Materiales**: [thiosphere-bom.csv](src/thiosphere-bom.csv)
 - **Modelos CAD**: [src/](src/)
 
 ## 🙏 Agradecimientos

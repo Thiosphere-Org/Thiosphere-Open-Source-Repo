@@ -1,0 +1,156 @@
+category,item,quantity,T_mm,W_mm,L_mm,stock
+cut part,"Corner Panel (Inner, hand A)",2,6.5,652.5,1120.0,1/4 in plywood
+cut part,"Corner Panel (Inner, hand B)",2,6.5,652.5,1120.0,1/4 in plywood
+cut part,"Corner Panel (Outer, hand A)",2,6.5,749.5,1191.0,1/4 in plywood
+cut part,"Corner Panel (Outer, hand B)",2,6.5,749.5,1191.0,1/4 in plywood
+cut part,Deck Block,2,38.0,89.0,152.5,2x4
+cut part,Deck Block,2,38.0,89.0,247.5,2x4
+cut part,Deck Block,2,38.0,89.0,266.5,2x4
+cut part,Deck Joist,2,38.0,89.0,1184.0,2x4
+cut part,Deck Joist,1,38.0,89.0,1566.0,2x4
+cut part,Deck Joist,1,38.0,89.0,1566.0,2x4
+cut part,Deck Joist,1,38.0,89.0,1636.0,2x4
+cut part,Deck Joist,1,38.0,89.0,1636.0,2x4
+cut part,Deck Joist,4,38.0,89.0,1636.0,2x4
+cut part,Deck Rim,4,38.0,89.0,154.0,2x4
+cut part,Deck Rim,4,38.0,89.0,829.5,2x4
+cut part,Deck Rim,2,38.0,89.0,1470.5,2x4
+cut part,Deck Sheet,2,19.0,1162.5,1712.0,3/4 in plywood
+cut part,Door Sill Piece 1 (2x4),4,38.0,79.5,733.5,2x4
+cut part,Door Sill Piece 2 (2x4),4,38.0,79.5,706.0,2x4
+cut part,Door Sill Piece 3 (2x4),4,38.0,79.5,678.5,2x4
+cut part,"Door X Brace (Inner, A)",4,38.0,50.0,391.5,2x4
+cut part,"Door X Brace (Inner, B)",4,38.0,48.5,408.0,2x4
+cut part,"Door X Brace (Outer, A)",4,38.0,50.0,427.5,2x4
+cut part,"Door X Brace (Outer, B)",4,38.0,48.5,431.5,2x4
+cut part,Hex Edge Cleat (Left),8,38.0,47.0,101.5,2x4
+cut part,Hex Edge Cleat (Left),2,38.0,50.0,98.0,2x4
+cut part,Hex Edge Cleat (Left),2,38.0,50.0,101.5,2x4
+cut part,Hex Edge Cleat (Left),30,38.0,50.0,103.5,2x4
+cut part,Hex Edge Cleat (Left),2,38.0,53.0,98.0,2x4
+cut part,Hex Edge Cleat (Left),2,38.0,53.0,127.0,2x4
+cut part,"Hex Edge Cleat (Left, foot)",2,38.0,47.0,121.0,2x4
+cut part,"Hex Edge Cleat (Left, foot)",2,38.0,47.0,156.5,2x4
+cut part,Hex Edge Cleat (Right),8,38.0,47.0,101.5,2x4
+cut part,Hex Edge Cleat (Right),2,38.0,50.0,98.0,2x4
+cut part,Hex Edge Cleat (Right),2,38.0,50.0,101.5,2x4
+cut part,Hex Edge Cleat (Right),30,38.0,50.0,103.5,2x4
+cut part,Hex Edge Cleat (Right),2,38.0,53.0,98.0,2x4
+cut part,Hex Edge Cleat (Right),2,38.0,53.0,127.0,2x4
+cut part,"Hex Edge Cleat (Right, foot)",2,38.0,47.0,121.0,2x4
+cut part,"Hex Edge Cleat (Right, foot)",2,38.0,47.0,156.5,2x4
+cut part,Hex Edge Rail (Inner),2,38.0,47.0,450.5,2x4
+cut part,Hex Edge Rail (Inner),6,38.0,47.0,450.5,2x4
+cut part,Hex Edge Rail (Inner),4,38.0,50.0,450.5,2x4
+cut part,Hex Edge Rail (Inner),4,38.0,50.0,452.5,2x4
+cut part,Hex Edge Rail (Inner),26,38.0,50.0,454.5,2x4
+cut part,Hex Edge Rail (Inner),2,38.0,82.0,446.5,2x4
+cut part,Hex Edge Rail (Inner),4,38.0,82.0,469.0,2x4
+cut part,"Hex Edge Rail (Inner, Door Foot A)",2,38.0,47.0,545.0,2x4
+cut part,"Hex Edge Rail (Inner, Door Foot)",2,38.0,47.0,545.0,2x4
+cut part,Hex Edge Rail (Outer),8,38.0,47.0,476.5,2x4
+cut part,Hex Edge Rail (Outer),4,38.0,50.0,478.5,2x4
+cut part,Hex Edge Rail (Outer),4,38.0,50.0,480.0,2x4
+cut part,Hex Edge Rail (Outer),26,38.0,50.0,480.0,2x4
+cut part,Hex Edge Rail (Outer),2,38.0,64.5,480.0,2x4
+cut part,Hex Edge Rail (Outer),4,38.0,64.5,488.5,2x4
+cut part,"Hex Edge Rail (Outer, Door Foot A)",2,38.0,47.0,532.0,2x4
+cut part,"Hex Edge Rail (Outer, Door Foot)",2,38.0,47.0,532.0,2x4
+cut part,Hex Low Sill Plate (2x4),2,38.0,81.5,1427.5,2x4
+cut part,Hex Outer Panel,2,6.5,859.0,1472.0,1/4 in plywood
+cut part,Hex Panel (Inner),8,6.5,749.5,865.5,1/4 in plywood
+cut part,"Hex Panel (Inner, Door)",2,6.5,743.0,1196.5,1/4 in plywood
+cut part,"Hex Panel (Inner, Door)",2,6.5,743.0,1196.5,1/4 in plywood
+cut part,Hex Panel (Outer),2,6.5,829.0,992.0,1/4 in plywood
+cut part,Hex Panel (Outer),4,6.5,834.0,990.0,1/4 in plywood
+cut part,Hex Panel (Outer),2,6.5,857.0,990.0,1/4 in plywood
+cut part,"Hex Panel (Outer, Door)",2,6.5,829.0,1281.0,1/4 in plywood
+cut part,"Hex Panel (Outer, Door)",2,6.5,829.0,1281.0,1/4 in plywood
+cut part,Hex Panel Inner,2,6.5,834.0,1402.0,1/4 in plywood
+cut part,HexPenta Edge Cleat (Left),8,38.0,45.0,98.0,2x4
+cut part,HexPenta Edge Cleat (Left),2,38.0,48.5,98.0,2x4
+cut part,HexPenta Edge Cleat (Left),30,38.0,48.5,99.5,2x4
+cut part,HexPenta Edge Cleat (Left),2,38.0,48.5,128.0,2x4
+cut part,HexPenta Edge Cleat (Left),2,38.0,48.5,152.0,2x4
+cut part,"HexPenta Edge Cleat (Left, foot)",2,38.0,45.0,127.0,2x4
+cut part,"HexPenta Edge Cleat (Left, foot)",2,38.0,45.0,156.5,2x4
+cut part,HexPenta Edge Cleat (Right),8,38.0,45.0,98.0,2x4
+cut part,HexPenta Edge Cleat (Right),2,38.0,48.5,98.0,2x4
+cut part,HexPenta Edge Cleat (Right),30,38.0,48.5,99.5,2x4
+cut part,HexPenta Edge Cleat (Right),2,38.0,48.5,128.0,2x4
+cut part,HexPenta Edge Cleat (Right),2,38.0,48.5,152.0,2x4
+cut part,"HexPenta Edge Cleat (Right, foot)",2,38.0,45.0,127.0,2x4
+cut part,"HexPenta Edge Cleat (Right, foot)",2,38.0,45.0,156.5,2x4
+cut part,HexPenta Edge Rail (Inner),8,38.0,45.0,439.0,2x4
+cut part,HexPenta Edge Rail (Inner),4,38.0,48.5,402.0,2x4
+cut part,HexPenta Edge Rail (Inner),4,38.0,48.5,441.0,2x4
+cut part,HexPenta Edge Rail (Inner),28,38.0,48.5,443.0,2x4
+cut part,"HexPenta Edge Rail (Inner, Door Foot B)",2,38.0,45.0,553.5,2x4
+cut part,"HexPenta Edge Rail (Inner, Door Foot)",2,38.0,45.0,553.5,2x4
+cut part,HexPenta Edge Rail (Outer),4,38.0,45.0,476.5,2x4
+cut part,HexPenta Edge Rail (Outer),4,38.0,45.0,476.5,2x4
+cut part,HexPenta Edge Rail (Outer),4,38.0,48.5,432.0,2x4
+cut part,HexPenta Edge Rail (Outer),4,38.0,48.5,478.5,2x4
+cut part,HexPenta Edge Rail (Outer),2,38.0,48.5,480.0,2x4
+cut part,HexPenta Edge Rail (Outer),26,38.0,48.5,480.0,2x4
+cut part,"HexPenta Edge Rail (Outer, Door Foot B)",2,38.0,45.0,535.0,2x4
+cut part,"HexPenta Edge Rail (Outer, Door Foot)",2,38.0,45.0,535.0,2x4
+cut part,Latch Block (2x4),2,38.0,89.0,150.0,2x4
+cut part,Pent Edge Cleat (Left),10,38.0,46.0,99.5,2x4
+cut part,Pent Edge Cleat (Left),30,38.0,49.0,101.5,2x4
+cut part,"Pent Edge Cleat (Left, extension)",4,38.0,49.0,128.5,2x4
+cut part,"Pent Edge Cleat (Left, extension)",2,38.0,49.0,175.5,2x4
+cut part,"Pent Edge Cleat (Left, extension)",2,38.0,49.0,187.0,2x4
+cut part,Pent Edge Cleat (Right),10,38.0,46.0,99.5,2x4
+cut part,Pent Edge Cleat (Right),30,38.0,49.0,101.5,2x4
+cut part,"Pent Edge Cleat (Right, extension)",4,38.0,49.0,128.5,2x4
+cut part,"Pent Edge Cleat (Right, extension)",2,38.0,49.0,175.5,2x4
+cut part,"Pent Edge Cleat (Right, extension)",2,38.0,49.0,187.0,2x4
+cut part,Pent Edge Rail (Inner),2,38.0,46.0,438.0,2x4
+cut part,Pent Edge Rail (Inner),8,38.0,46.0,438.0,2x4
+cut part,Pent Edge Rail (Inner),30,38.0,49.0,443.0,2x4
+cut part,"Pent Edge Rail (Inner) 36 deg, hand A",2,38.0,49.0,502.0,2x4
+cut part,"Pent Edge Rail (Inner) 36 deg, hand B",2,38.0,49.0,502.0,2x4
+cut part,"Pent Edge Rail (Inner) bottom, hand A",2,38.0,49.0,152.5,2x4
+cut part,"Pent Edge Rail (Inner) bottom, hand B",2,38.0,49.0,152.5,2x4
+cut part,"Pent Edge Rail (Inner) vertical, hand A",2,38.0,49.0,516.0,2x4
+cut part,"Pent Edge Rail (Inner) vertical, hand B",2,38.0,49.0,516.0,2x4
+cut part,Pent Edge Rail (Outer),2,38.0,46.0,475.5,2x4
+cut part,Pent Edge Rail (Outer),8,38.0,46.0,475.5,2x4
+cut part,Pent Edge Rail (Outer),4,38.0,49.0,480.0,2x4
+cut part,Pent Edge Rail (Outer),4,38.0,49.0,480.0,2x4
+cut part,Pent Edge Rail (Outer),22,38.0,49.0,480.0,2x4
+cut part,"Pent Edge Rail (Outer) 36 deg, hand A",2,38.0,49.0,464.5,2x4
+cut part,"Pent Edge Rail (Outer) 36 deg, hand B",2,38.0,49.0,464.5,2x4
+cut part,"Pent Edge Rail (Outer) bottom, hand A",2,38.0,49.0,210.0,2x4
+cut part,"Pent Edge Rail (Outer) bottom, hand B",2,38.0,49.0,210.0,2x4
+cut part,"Pent Edge Rail (Outer) vertical, hand A",2,38.0,49.0,497.0,2x4
+cut part,"Pent Edge Rail (Outer) vertical, hand B",2,38.0,49.0,497.0,2x4
+cut part,Pent Panel (Inner),2,6.5,645.5,678.5,1/4 in plywood
+cut part,Pent Panel (Inner),2,6.5,652.5,686.0,1/4 in plywood
+cut part,"Pent Panel (Outer, Down)",2,6.5,725.5,768.0,1/4 in plywood
+cut part,"Pent Panel (Outer, Up)",2,6.5,767.0,821.5,1/4 in plywood
+other part,3/16 in shim (trailer),2,4.5,85.0,1800.0,
+other part,3/16 in shim (trailer),2,4.5,85.0,2060.0,
+other part,3/16 in shim (trailer),1,4.5,85.0,2300.0,
+hardware,"#6 x 3/4 in flat-head wood screw, stainless (hinges)",120,,,,
+hardware,#8 x 1-1/4 in pan-head wood screw + 9/16 in sealing washer (panels),1320,,,,
+hardware,#8 x 2 in flat-head deck screw (floor),102,,,,
+hardware,#8 x 3 in bugle-head wood screw,584,,,,
+hardware,#8 x 3 in flat-head deck screw (floor),80,,,,
+hardware,#8 x 3 in trim-head wood screw (sides to each other),384,,,,
+hardware,"1/2 x 6-1/2 in hex bolt, lock nut, washers (trailer)",6,,,,
+hardware,"1/4 x 3 in structural screw, flat head",12,,,,
+hardware,"1/4 x 4 in structural screw, flat head",12,,,,
+hardware,"1/4 x 5 in structural screw, flat head",12,,,,
+hardware,"3/4 x 3/4 in aluminum angle, up to 21 in (turned-up edge)",10,,,,
+hardware,"Awning spout, folded aluminum",2,,,,
+hardware,"Door latch, through spindle, handle each side, bent bar 1 x 3/16 in",2,,,,
+hardware,EPDM bulb seal round doors and awnings (ft),42,,,,
+hardware,"Floor bolt, 1/2 in, 1 1/2 in throw",2,,,,
+hardware,"Gas strut, about 12 1/2 in closed, 7 in stroke, 50 lb (30 lb with plywood)",4,,,,
+hardware,M6 x 80 countersunk socket screw,222,,,,
+hardware,"Piano hinge 12 in, stainless",10,,,,
+hardware,"Sealant joint, outside (ft)",8,,,,
+hardware,"Tee nut, 3/4 in flange",222,,,,
+hardware,"Turn bar, 1 x 3/16 in steel, bent, with knob and pivot screw",6,,,,

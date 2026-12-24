@@ -56,183 +56,158 @@ CERN Open Hardware License (Version 2 - Starkt Reciprok) säkerställer att:
 ### 🛠️ Komma Igång
 
 1. **Granska Dokumentation**: Börja med [Design-dokumentet](thiosphere-design-document.md)
-2. **Kontrollera Material**: Granska [Materiallistan](Bill_of_Materials_v.0.1.csv)
+2. **Kontrollera Material**: Granska [Materiallistan](src/thiosphere-bom.csv)
 3. **Förstå Licensen**: Läs [CERN Open Hardware License](LICENSE.md)
 4. **Börja Bygga**: Följ Byggguiden nedan
 
 ## Byggguide
 
-> **Var siffrorna kommer ifrån.** Alla värden nedan är uppmätta i den slutliga Onshape-modellen
-> *Thiosphere for prints* vid `#maxWidth` = 93,700 in (verifierat 2026-09-12). Där det äldre
-> [Designdokumentet](thiosphere-design-document.md) eller
-> [Materiallistan v0.1](Bill_of_Materials_v.0.1.csv) avviker gäller den här guiden.
+> **Var siffrorna kommer ifrån.** Alla värden nedan kommer från den aktuella CAD-modellen, den i
+> [`src/thiosphere.step`](src/thiosphere.step) (23 december 2026). Den fullständiga dellistan finns i
+> [kaplistan](src/thiosphere-cut-list.md) och [materiallistan](src/thiosphere-bom.csv). Det äldre
+> [Designdokumentet](thiosphere-design-document.md), [Materiallistan v0.1](Bill_of_Materials_v.0.1.csv) och
+> `src/thiosphere_0.01.step` beskriver tidigare konstruktioner.
+
+> **Innan du bygger.** Gränsvärdena för snitt och fogar är preliminära tills en hexagon och en fog har
+> kapats och bultats ihop i full skala. Modellen har ingen beräkning av vind- eller bogseringslast: låt en ingenjör kontrollera
+> infästningarna innan kupolen får stå utomhus eller transporteras.
 
 ### I Korthet
 
 | | |
 |---|---|
-| Ytterdiameter | **93,700 in** (7 ft 9,7 in) |
-| Kantlängd, yttre skal | **18,906 in** |
-| Kantlängd, inre skal | **16,701 in** |
-| Väggtjocklek | **5,0 in** — ¼ skiva + 1½ list + 1½ kloss + 1½ list + ¼ skiva |
-| Fri höjd över färdigt golv, vid nocken | **79,829 in** |
-| Golvbjälklag | 12-sidigt, 88,543 × 91,773 in |
-| Moduler | **23** |
+| Längd, från dörrgavel till dörrgavel | 94 15/16 in (2410.6 mm) |
+| Bredd, från sidovägg till sidovägg | 92 15/16 in (2361.0 mm) |
+| Höjd, från golvbjälklagets ovansida till hjässan | 76 3/4 in (1949.3 mm) |
+| Golvbjälklag, längd x bredd | 91 1/2 x 67 3/8 in (2325 x 1712 mm) |
+| Modulkant vid fogen | 18 7/8 in (480.2 mm) |
+| Vägg | 5 in: 1/4 skiva, 4 1/2 ram, 1/4 skiva |
+| Moduler | **22**, plus golvbjälklaget |
+| Vikt, endast trä och plywood | 699 lb (317 kg) |
+| Tyngsta modulen | 39 lb (18 kg) |
 
-Formen är en trunkerad ikosaeder (32 ytor: 20 hexagoner, 12 pentagoner). Den vilar på en
-kant, inte på en yta.
+### Modulerna
 
-### De 23 Modulerna
+| Modul | Antal |
+|---|---:|
+| Enkel hexagon | 8 |
+| Dörr (2 vänster, 2 höger) | 4 |
+| Sidovägg | 2 |
+| Pentagon, fast | 2 |
+| Pentagon, överkantshängt fönster | 2 |
+| Hörn (2 vänster, 2 höger) | 4 |
+| **Totalt** | **22** |
 
-Bara de 22 ytorna i höjd med den nedre hexagonringen eller ovanför är paneler. De 10 ytorna
-under byggs inte: typ B, C och E förlängs ned till golvbjälklaget och tar deras plats.
-
-| Typ | Modul | Antal | Hur den görs |
-|---|---|---:|---|
-| A | Enkel hexagon | 8 | Regelbunden hexagon |
-| B | Dörr | 4 | Hexagon, två lodräta sidor förlängda till golvbjälklaget |
-| C | Sidovägg | 2 | Hexagon, två lutande sidor förlängda till golvbjälklaget |
-| D | Enkel pentagon | 4 | Regelbunden pentagon |
-| E | Hörndrake | 4 | Pentagon, två sidor förlängda tills de möts |
-| FL | Golvbjälklag | 1 | 12-sidigt, två skivor ¾ in plywood |
-| | **Totalt** | **23** | |
+16 moduler bultas ihop med varandra. De 4 dörrarna och 2 överkantshängda fönstren sitter på gångjärn.
 
 ### Det Här Behöver Du
 
-**Material:**
-- **36** × 2×4-reglar, 96 in långa — var och en klyvs på mitten (inklusive 8,5% för sågsnitt och spill)
-- **16** × 4×8-skivor ¼ in plywood — yttre och inre skiva, med 35% för utläggning
-- **2** × 4×8-skivor ¾ in plywood — golvbjälklag
-- Skruv, bultar och hjul, släpvagn eller en nivelleringssockel — mängderna räknas om för den nuvarande modellen och anges inte förrän de är verifierade
+**Virke**
 
-**Verktyg:**
-- Bordssåg med lutbart sågblad (fasen sågas vid klyvningen)
-- Kap- och gersåg
-- Borrskruvdragare
-- Måttband och penna
-- Skyddsutrustning (glasögon, hörselskydd)
+- **56** 2x4-reglar, 8 ft långa (verkligt mått 1 1/2 x 3 1/2 in). 38 klyvs till lister, 18 kapas hela.
+- **20** 4x8 ft-skivor 1/4 in plywood för de 22 yttre och 22 inre panelerna. Noggrann utläggning för hand kan spara skivor (12 är minimum räknat på ytan).
+- **2** 4x8 ft-skivor 3/4 in plywood för golvbjälklaget.
+
+**Skruvar och bultar**
+
+| Artikel | Antal |
+|---|---:|
+| M6 x 80 försänkt insexskruv, med 3/4 in islagsmutter med fläns | 222 av varje |
+| #8 x 3 in träskruv med trumpetskalle | 584 |
+| #8 x 3 in träskruv med liten skalle (sidorna mot varandra) | 384 |
+| #8 x 1-1/4 in träskruv med kullrig skalle och 9/16 in tätningsbricka (paneler) | 1320 |
+| #6 x 3/4 in rostfri träskruv med försänkt skalle (gångjärn) | 120 |
+| #8 x 3 in / #8 x 2 in trallskruv med försänkt skalle (golv) | 80 / 102 |
+| 1/4 in konstruktionsskruv med försänkt skalle, 3 / 4 / 5 in lång | 12 av varje |
+| 1/2 x 6-1/2 in sexkantsbult, låsmutter och brickor (släpvagn) | 6 |
+
+**Dörrar, överkantshängda fönster och vatten**
+
+10 rostfria pianogångjärn (12 in), 4 gasfjädrar, 2 dörrlås, 2 golvreglar, 6 vridreglar, 2 vattenutkastare till fönstren,
+10 längder 3/4 in aluminiumvinkel, 42 ft EPDM-tätningslist med bulb och 8 ft fog med fogmassa. Måtten finns i
+[materiallistan](src/thiosphere-bom.csv).
+
+**Verktyg**
+
+- Bordssåg med lutbart tunnsnittsblad
+- Kap- och gersåg med stoppkloss
+- Borrskruvdragare, och en pelarborrmaskin om du har en; 5/16 in borr och 7/8 in forstnerborr
+- Handöverfräs eller stämjärn för gångjärnsurtagen
+- Skruvtvingar och spännband, smygvinkel, vinkelhake, stållinjal, vattenpass
+- Skyddsglasögon, hörselskydd, dammskydd
 
 ### Steg-för-Steg-Bygge
 
-#### 1. Sortera Virket, Klyv Sedan
+#### 1. Klyv listerna
 
-**Det finns två fasvinklar, inte en.**
+En modulsida består av tre lager: yttre list, två ändklossar, inre list. Det finns tre listprofiler.
+Den breda ytan vänds alltid mot den yttre panelen.
 
-| Listen sitter mellan | Fas |
-|---|---:|
-| Hexagon ↔ hexagon | **20,905°** |
-| Hexagon ↔ pentagon | **18,689°** |
+| Sida | Bladlutning | Bred / smal yta | Reglar att klyva | Sidor att tillverka |
+|---|---:|---|---:|---:|
+| Hex (mellan två hexagoner) | 20.9° | 2 in / 1 3/8 in (50.0 / 35.5 mm) | 10 | 42 |
+| HexPent (hexagonsidan av en pentagonfog) | 18.7° | 1 7/8 in / 1 3/8 in (48.3 / 35.4 mm) | 18 | 44 |
+| Pent (pentagonmodul) | 18.7° | 1 15/16 in / 1 7/16 in (49.2 / 36.3 mm) | 10 | 40 |
 
-- Varje 2×4 klyvs på mitten med sågbladet lutat till fasvinkeln. Ett snitt ger fasen och två lister.
-- Med ⅛ in sågsnitt blir varje halva 1,6875 in bred.
-- Fasen bestäms vid klyvningen, och en halva kan inte klyvas om. **Bestäm vilken fas varje regels lister behöver innan du klyver den.**
-- En hexagonmodul behöver **båda** fasvinklarna: dess kanter växlar mellan hexagon- och pentagongrannar. En pentagonmodul har 18,689° på alla fem kanter.
+#### 2. Kapa lister och klossar
 
-> ⚠️ **Använd inte en enda medelvärdesfas på cirka 19,8°.** Den öppnar en glipa på cirka 5⁄64 in i
-> varje fog, och glipor läggs ihop i varje hörn där tre lister möts.
+Listens båda ändar har samma sammansatta snitt, spegelvänt. Längderna mäts på den sneda kanten, utåtvänd yta.
 
-#### 2. Kapa Listerna i Längd
+| Sida | Gering / bladlutning | Yttre list | Inre list | Kloss |
+|---|---|---|---|---|
+| Hex | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/8 in (454.3 mm) | 4 1/16 in (103.5 mm) |
+| HexPent | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 3 15/16 in (99.7 mm) |
+| Pent | 36° / 0° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 4 in (101.6 mm) |
 
-**Geringar:** 30° i hexagonhörn, 36° i pentagonhörn, 36° i drakens spets.
+Dörrar, sidoväggar, hörn och överkantshängda fönster har egna kortare och längre delar. Deras långa kanter byggs
+av delar som staplas och fogas ihop, inte av en enda lång list. Hämta vart och ett av dessa mått ur
+[kaplistan](src/thiosphere-cut-list.md) och kontrollera deras ändsnitt mot STEP-modellen.
 
-**Längder** (spets till spets):
+#### 3. Borra och tillverka sidorna
 
-| List | Yttre skal | Inre skal |
-|---|---:|---:|
-| Enkla kanter — typ A och D samt de kanter på B, C och E som inte är förlängda | 18,906 in | 16,701 in |
-| B · dörr, lodrät sida | 49,497 in | 48,395 in |
-| B · dörr, syll | 32,747 in | 28,927 in |
-| C · sidovägg, lutande sida | 49,497 in | 49,497 in |
-| C · sidovägg, syll | 68,403 in | 66,198 in |
-| E · hörndrake, förlängd sida | 49,497 in | 43,724 in |
+1. Borra bulthålen (5/16 in, vinkelrätt mot den sneda ytan) och deras 7/8 in försänkningar.
+2. Förborra för klosskruvarna och hörnskruvarna.
+3. Lägg yttre list, två klossar och inre list på varandra; fäst varje ände med #8 x 3 in skruv med trumpetskalle. En färdig sida är 4 1/2 in tjock.
 
-**Gör inte det inre skalet genom att skala ned det yttre.** De förlängda sidorna slutar vid
-golvbjälklaget, och det flyttar sig inte, så de blir mindre kortare än de enkla kanterna eller inte
-kortare alls. Därför har det inre skalet sex listlängder och det yttre fyra.
+#### 4. Bygg modulerna
 
-**Total listmängd:** yttre skal 112 lister (240,3 ft), inre skal 112 lister (218,3 ft),
-klossar 224 st (63,2 ft) — **521,8 löpfot**.
+1. Lägg sidorna i en ring på en plan bänk, utsidorna nedåt. Hexagonramar har växelvis Hex- och HexPent-sidor.
+2. Spänn ihop varje hörn och dra i #8 x 3 in skruvarna med liten skalle. Gör detta innan någon panel sätts på.
+3. Kontrollera: en hexagon mäter 32 3/4 in (831.8 mm) mellan motstående sidor, åt alla tre håll; en pentagons fem diagonaler är 30 9/16 in (777.0 mm).
+4. Sätt på de yttre panelerna på bänken (inte sidoväggarnas). Där en panel överlappar den under är överlappet 1 in. Skruva med de kullriga skruvarna med bricka, med högst 6 9/16 in mellanrum.
 
-**Samla kapningarna per fas över alla moduler**, inte modul för modul.
+#### 5. Bygg golvbjälklaget
 
-#### 3. Bygg Modulramarna
+Kantreglar och golvbjälkar är 2x4 på högkant; det färdiga bjälklaget är 4 1/4 in tjockt. Ställ det på släpvagnen (bultat) eller på
+medar av 2x4 och lägg sedan på de två halvorna av 3/4 in plywood.
 
-1. Bygg varje modulram plant
-2. Foga ihop listerna vid geringarna och kontrollera varje vinkel
-3. Fäst fogarna med GRK-skruv
-4. Förbind yttre och inre lister med klosslagret. Det ger den 5,0 in tjocka väggen
-5. Provpassa grannmoduler innan du fäster dem
+#### 6. Res och bulta
 
-#### 4. Montera på Golvbjälklaget
+1. Fäst sidoväggarnas syllar i bjälklaget.
+2. Res nerifrån och upp: sidoväggar, hörn, sedan hexagonerna och pentagonerna ovanför. Stötta var och en.
+3. Bulta varje fog innan nästa modul lyfts upp: 6 bultar per fog, 37 fogar. Mellan två hexagoner sitter bultskallarna i den övre modulen; mellan en hexagon och en pentagon, i hexagonen.
+4. Skruva fast sidoväggarna och hörnen i bjälklaget.
 
-1. Bygg golvbjälklaget först. Det är planet där varje förlängd sida slutar
-2. Ställ de nedre modulerna (B, C, E) på golvbjälklaget och arbeta uppåt
-3. Håll modulerna på plats med tillfälliga stöd
-4. Arbeta i sektioner så att det blir stabilt
+#### 7. Dörrar, överkantshängda fönster, inre paneler
 
-**Hörngenomföringar:** i vart och ett av de fyra inre hörnen blir det en triangulär öppning i golvhöjd,
-4,671 in hög × 3,394 in bred. Den är en installationsgenomföring in i väggens hålrum (rymmer ett 3 in-rör
-eller en kabelbunt). Stäng den med ett avtagbart lock. Fyll inte igen den.
+1. Fäll in pianogångjärnen i träet: 2 per dörr i ytterkanten, 1 per överkantshängt fönster i överkanten.
+2. Montera låsen, golvreglarna och gasfjädrarna. Dörrarna öppnas till 120°, de överkantshängda fönstren till 90°.
+3. Sätt de inre panelerna inifrån. De täcker bultskallarna och sätts därför sist.
 
-#### 5. Sätt Panelerna
+#### 8. Håll vattnet ute
 
-**Yttre skiva — överlapp leder bort vatten:**
-- Panelen vars mittpunkt sitter högre överlappar den lägre. **Montera nerifrån och upp.**
-- Varje överlapp är 1,5 in, samma som listens tjocklek, så den vilar helt på listen hos panelen under och kan skruvas i den.
-- **Såga ett kapillärbrott på undersidan av varje överlappande kant:** ett spår ⅛ in brett × ⅛ in djupt, 0,5 in in från kanten. Utan det sugs vatten uppåt mellan skivorna, oavsett överlappets längd.
-- De åtta ekvatoriella ytorna är lodräta. Deras lodräta fogar får en tätningslist eller täcklist, inte överlapp.
-- Nocken är den enda fogen utan högre sida. Täta den med en tätningslist.
-
-**Inre skiva:**
-- Kapa så att den passar den inre ramen
-
-**Montering:**
-1. Slipa kanterna släta
-2. Stryk silikonfog på ramkanterna
-3. Tryck panelerna på plats och skruva fast dem runt om
-4. Torka bort överflödig fog
-
-#### 6. Väderskydda
-
-**Täta alla fogar:**
-- Stryk silikonfog på alla yttre fogar
-- Var särskilt noga med panelkanterna
-- Låt härda i 24 timmar
-
-**Ytbehandla:**
-- Måla eller försegla alla träytor
-- Använd utomhusfärg för bruk utomhus
-- Stryk flera lager för hållbarhet
+Montera bulblisten runt dörrarna och de överkantshängda fönstren, de uppvikta aluminiumkanterna och vattenutkastarna ovanför dem, och täta
+fogarna som anges i materiallistan. Måla eller försegla allt exponerat trä.
 
 ### Proffstips
 
-- **Samla per fas**: sortera virket och gruppera kapningar per fas, aldrig per modul
-- **Ta god tid**: Precision i vinklarna är avgörande
-- **Provpassa**: Torrmontera sektioner före slutmontering
-- **Använd jiggar**: Gör enkla jiggar som håller delarna i rätt vinkel
-- **Arbeta två och två**: Vissa monteringssteg går lättare med hjälp
-- **Kontrollera måtten**: Kontrollera varje del innan du kapar
+- Klyv alla reglar för en profil i ett svep, så att sågen bara ställs in en gång
+- Kapa en provbit av varje sort och kontrollera den mot grannen innan du kapar hela serien
+- Märk varje del och modul när du tillverkar den: vänster- och högerdelar är inte utbytbara
 
 ### Resurser
 
-- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html) - För att räkna ut exakta vinklar
-- [GRK FIN/Trim™-skruv](https://grkfasteners.ca/product/fin-trim-finishing-trim-head-screw/) - Rekommenderas för en ren finish
-- [McMaster-Carr Hardware](https://www.mcmaster.com/90273A572/) - För fler fästelement
-
-### Snabbreferens
-
-| | Värde |
-|---|---:|
-| Ytterdiameter | 93,700 in |
-| Kantlängd, yttre / inre | 18,906 / 16,701 in |
-| Fas, hexagon ↔ hexagon | 20,905° |
-| Fas, hexagon ↔ pentagon | 18,689° |
-| Gering, hexagon / pentagon / drakspets | 30° / 36° / 36° |
-| Bredd på kluven halva (⅛ in snitt) | 1,6875 in |
-| Väggtjocklek | 5,0 in |
-| Moduler | 23 |
-| 2×4-reglar, 96 in | 36 |
-| 4×8-skivor, ¼ in / ¾ in | 16 / 2 |
+- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html)
 
 ## 📁 Projektstruktur
 
@@ -248,6 +223,9 @@ Thiosphere-Open-Source-Repo/
 ├── thiosphere-design-document.md # Komplett designdokumentation
 ├── Bill_of_Materials_v.0.1.csv  # Materiallista
 ├── src/                         # Källfiler
+│   ├── thiosphere.step          # STEP
+│   ├── thiosphere-cut-list.md
+│   ├── thiosphere-bom.csv
 │   ├── thiosphere_0.01.step     # CAD-modell (STEP-format)
 │   └── thiosphere-fine.stl      # 3D-modell (STL-format)
 ├── _media/                      # Bilder och media

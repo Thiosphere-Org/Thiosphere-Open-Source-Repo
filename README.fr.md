@@ -56,183 +56,158 @@ La Licence Hardware Open Source de CERN (Version 2 - Fortement Réciproque) assu
 ### 🛠️ Premiers Pas
 
 1. **Examiner la Documentation** : Commencez par le [Document de Design](thiosphere-design-document.md)
-2. **Vérifier les Matériaux** : Consultez la [Liste des Matériaux](Bill_of_Materials_v.0.1.csv)
+2. **Vérifier les Matériaux** : Consultez la [Liste des Matériaux](src/thiosphere-bom.csv)
 3. **Comprendre la Licence** : Lisez la [Licence Hardware Open Source de CERN](LICENSE.md)
 4. **Commencer la Construction** : Suivez le Guide de Construction ci-dessous
 
 ## Guide de Construction
 
-> **D'où viennent ces chiffres.** Toutes les valeurs ci-dessous sont mesurées sur le modèle Onshape
-> final *Thiosphere for prints* avec `#maxWidth` = 93,700 in (vérifié le 2026-09-12). Là où l'ancien
-> [Document de Conception](thiosphere-design-document.md) ou la
-> [Nomenclature v0.1](Bill_of_Materials_v.0.1.csv) diffèrent, ce guide fait foi.
+> **D'où viennent ces chiffres.** Toutes les valeurs ci-dessous viennent du modèle CAO actuel, celui qui se trouve dans
+> [`src/thiosphere.step`](src/thiosphere.step) (23 décembre 2026). La liste complète des pièces figure dans la
+> [liste de débit](src/thiosphere-cut-list.md) et dans la [nomenclature](src/thiosphere-bom.csv). L'ancien
+> [Document de Conception](thiosphere-design-document.md), la [Nomenclature v0.1](Bill_of_Materials_v.0.1.csv) et
+> `src/thiosphere_0.01.step` décrivent des conceptions antérieures.
+
+> **Avant de construire.** Les limites de coupe et d'assemblage sont provisoires tant qu'un hexagone et un assemblage n'ont pas été
+> coupés et boulonnés en vraie grandeur. Le modèle ne comporte aucun calcul de charge de vent ou de remorquage : faites vérifier les
+> fixations par un ingénieur avant que le dôme reste dehors ou soit transporté.
 
 ### En un Coup d'Œil
 
 | | |
 |---|---|
-| Diamètre extérieur | **93,700 in** (7 ft 9,7 in) |
-| Longueur d'arête, coque extérieure | **18,906 in** |
-| Longueur d'arête, coque intérieure | **16,701 in** |
-| Épaisseur de paroi | **5,0 in** — ¼ parement + 1½ tasseau + 1½ cale + 1½ tasseau + ¼ parement |
-| Hauteur libre au-dessus du sol fini, au faîte | **79,829 in** |
-| Plancher | 12 côtés, 88,543 × 91,773 in |
-| Modules | **23** |
+| Longueur, d'une extrémité à porte à l'autre | 94 15/16 in (2410.6 mm) |
+| Largeur, d'une paroi latérale à l'autre | 92 15/16 in (2361.0 mm) |
+| Hauteur, du dessus du plancher au sommet | 76 3/4 in (1949.3 mm) |
+| Plancher, longueur x largeur | 91 1/2 x 67 3/8 in (2325 x 1712 mm) |
+| Arête du module au joint | 18 7/8 in (480.2 mm) |
+| Paroi | 5 in : 1/4 parement, 4 1/2 cadre, 1/4 parement |
+| Modules | **22**, plus le plancher |
+| Poids, bois et contreplaqué seuls | 699 lb (317 kg) |
+| Module le plus lourd | 39 lb (18 kg) |
 
-La forme est un icosaèdre tronqué (32 faces : 20 hexagones, 12 pentagones). Elle repose sur
-une arête, pas sur une face.
+### Les Modules
 
-### Les 23 Modules
+| Module | Nombre |
+|---|---:|
+| Hexagone simple | 8 |
+| Porte (2 gauches, 2 droites) | 4 |
+| Paroi latérale | 2 |
+| Pentagone, fixe | 2 |
+| Pentagone, fenêtre à l'italienne | 2 |
+| Angle (2 gauches, 2 droits) | 4 |
+| **Total** | **22** |
 
-Seules les 22 faces situées au niveau de l'anneau inférieur d'hexagones ou au-dessus sont des panneaux.
-Les 10 faces en dessous ne sont pas construites : les types B, C et E descendent jusqu'au plancher et les remplacent.
-
-| Type | Module | Nombre | Construction |
-|---|---|---:|---|
-| A | Hexagone simple | 8 | Hexagone régulier |
-| B | Porte | 4 | Hexagone, deux côtés verticaux prolongés jusqu'au plancher |
-| C | Paroi latérale | 2 | Hexagone, deux côtés inclinés prolongés jusqu'au plancher |
-| D | Pentagone simple | 4 | Pentagone régulier |
-| E | Cerf-volant d'angle | 4 | Pentagone, deux côtés prolongés jusqu'à se rejoindre |
-| FL | Plancher | 1 | 12 côtés, deux panneaux de contreplaqué de ¾ in |
-| | **Total** | **23** | |
+16 modules sont boulonnés les uns aux autres. Les 4 portes et les 2 fenêtres à l'italienne sont montées sur charnières.
 
 ### Ce Dont Vous Aurez Besoin
 
-**Matériaux :**
-- **36** × montants 2×4 de 96 in — chacun est refendu en son centre (8,5 % inclus pour le trait de scie et les chutes)
-- **16** × panneaux 4×8 de contreplaqué ¼ in — parements extérieur et intérieur, avec 35 % pour l'imbrication
-- **2** × panneaux 4×8 de contreplaqué ¾ in — plancher
-- Vis, boulons, et roulettes, remorque ou socle de mise à niveau — les quantités sont en cours de recalcul pour le modèle actuel et ne sont pas indiquées tant qu'elles ne sont pas vérifiées
+**Bois**
 
-**Outils :**
-- Scie sur table à lame inclinable (le biseau se fait pendant le refendage)
-- Scie à onglet radiale
-- Perceuse-visseuse
-- Mètre ruban et crayon
-- Équipement de sécurité (lunettes, protection auditive)
+- **56** montants 2x4 de 8 ft de long (cotes réelles 1 1/2 x 3 1/2 in). 38 sont refendus en tasseaux, 18 sont coupés entiers.
+- **20** panneaux 4x8 ft de contreplaqué 1/4 in pour les 22 panneaux extérieurs et les 22 intérieurs. Une imbrication soignée à la main peut économiser des panneaux (12 est le minimum d'après la surface).
+- **2** panneaux 4x8 ft de contreplaqué 3/4 in pour le plancher.
+
+**Vis et boulons**
+
+| Article | Qté |
+|---|---:|
+| Vis M6 x 80 à tête fraisée à six pans creux, avec écrou à griffes à collerette de 3/4 in | 222 de chaque |
+| Vis à bois #8 x 3 in à tête trompette | 584 |
+| Vis à bois #8 x 3 in à petite tête (côtés entre eux) | 384 |
+| Vis à bois #8 x 1-1/4 in à tête cylindrique large avec rondelle d'étanchéité de 9/16 in (panneaux) | 1320 |
+| Vis à bois #6 x 3/4 in en inox à tête fraisée (charnières) | 120 |
+| Vis de terrasse #8 x 3 in / #8 x 2 in à tête fraisée (plancher) | 80 / 102 |
+| Vis de structure à tête fraisée 1/4 in, 3 / 4 / 5 in de long | 12 de chaque |
+| Boulon à tête hexagonale 1/2 x 6-1/2 in, écrou frein et rondelles (remorque) | 6 |
+
+**Portes, fenêtres à l'italienne et eau**
+
+10 charnières piano en inox (12 in), 4 vérins à gaz, 2 loquets de porte, 2 verrous de sol, 6 tourniquets, 2 gargouilles de fenêtre,
+10 longueurs de cornière aluminium de 3/4 in, 42 ft de joint bulbe en EPDM et 8 ft de joint au mastic. Les dimensions figurent dans la
+[nomenclature](src/thiosphere-bom.csv).
+
+**Outils**
+
+- Scie sur table à lame fine inclinable
+- Scie à onglet radiale avec butée
+- Perceuse-visseuse, et une perceuse à colonne si vous en avez une ; mèche de 5/16 in et mèche Forstner de 7/8 in
+- Défonceuse ou ciseau à bois pour les entailles de charnières
+- Serre-joints et sangles à cliquet, fausse équerre, équerre, règle en acier, niveau
+- Lunettes de sécurité, protection auditive, masque anti-poussière
 
 ### Construction Étape par Étape
 
-#### 1. Triez le Bois, Puis Refendez
+#### 1. Refendez les tasseaux
 
-**Il y a deux biseaux, pas un.**
+Un côté de module comporte trois couches : tasseau extérieur, deux cales d'extrémité, tasseau intérieur. Il y a trois sections de tasseau.
+La face large est toujours tournée vers le panneau extérieur.
 
-| Le tasseau est entre | Biseau |
-|---|---:|
-| Hexagone ↔ hexagone | **20,905°** |
-| Hexagone ↔ pentagone | **18,689°** |
+| Côté | Inclinaison de la lame | Face large / étroite | Montants à refendre | Côtés à fabriquer |
+|---|---:|---|---:|---:|
+| Hex (entre deux hexagones) | 20.9° | 2 in / 1 3/8 in (50.0 / 35.5 mm) | 10 | 42 |
+| HexPent (côté hexagone d'un joint avec un pentagone) | 18.7° | 1 7/8 in / 1 3/8 in (48.3 / 35.4 mm) | 18 | 44 |
+| Pent (module pentagonal) | 18.7° | 1 15/16 in / 1 7/16 in (49.2 / 36.3 mm) | 10 | 40 |
 
-- Chaque 2×4 est refendu en son centre, lame inclinée à l'angle du biseau. Une passe fait le biseau et deux tasseaux.
-- Avec un trait de scie de ⅛ in, chaque moitié mesure 1,6875 in de large.
-- Le biseau est fixé au refendage, et une moitié ne peut pas être refendue à nouveau. **Décidez quel biseau les tasseaux de chaque montant nécessitent avant de le refendre.**
-- Un module hexagonal a besoin des **deux** biseaux : ses arêtes alternent entre voisins hexagones et pentagones. Un module pentagonal utilise 18,689° sur ses cinq arêtes.
+#### 2. Coupez les tasseaux et les cales
 
-> ⚠️ **N'utilisez pas un biseau moyen unique d'environ 19,8°.** Il ouvre un jeu d'environ 5⁄64 in à
-> chaque assemblage, et ces jeux s'additionnent à chaque coin où trois tasseaux se rejoignent.
+Les deux extrémités d'un tasseau ont la même coupe composée, en miroir. Les longueurs se mesurent sur l'arête inclinée, face extérieure.
 
-#### 2. Coupez les Tasseaux à Longueur
+| Côté | Onglet / inclinaison de la lame | Tasseau extérieur | Tasseau intérieur | Cale |
+|---|---|---|---|---|
+| Hex | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/8 in (454.3 mm) | 4 1/16 in (103.5 mm) |
+| HexPent | 30° / 2.5° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 3 15/16 in (99.7 mm) |
+| Pent | 36° / 0° | 18 7/8 in (480.2 mm) | 17 7/16 in (442.8 mm) | 4 in (101.6 mm) |
 
-**Onglets :** 30° aux coins d'hexagone, 36° aux coins de pentagone, 36° à la pointe du cerf-volant.
+Les portes, parois latérales, angles et fenêtres à l'italienne ont leurs propres pièces, plus courtes et plus longues. Leurs grandes arêtes sont faites
+de pièces empilées et assemblées, pas d'un seul long tasseau. Prenez chacune de ces dimensions dans la
+[liste de débit](src/thiosphere-cut-list.md) et vérifiez leurs coupes d'extrémité sur le modèle STEP.
 
-**Longueurs** (de pointe à pointe) :
+#### 3. Percez et fabriquez les côtés
 
-| Tasseau | Coque extérieure | Coque intérieure |
-|---|---:|---:|
-| Arêtes simples — types A et D, et les arêtes non prolongées de B, C et E | 18,906 in | 16,701 in |
-| B · porte, côté vertical | 49,497 in | 48,395 in |
-| B · porte, seuil | 32,747 in | 28,927 in |
-| C · paroi latérale, côté incliné | 49,497 in | 49,497 in |
-| C · paroi latérale, seuil | 68,403 in | 66,198 in |
-| E · cerf-volant d'angle, côté prolongé | 49,497 in | 43,724 in |
+1. Percez les trous de boulons (5/16 in, d'équerre à la face inclinée) et leurs lamages de 7/8 in.
+2. Percez les avant-trous pour les vis des cales et les vis d'angle.
+3. Empilez le tasseau extérieur, deux cales et le tasseau intérieur ; fixez chaque extrémité avec des vis #8 x 3 in à tête trompette. Un côté terminé fait 4 1/2 in d'épaisseur.
 
-**Ne réalisez pas la coque intérieure en réduisant la coque extérieure à l'échelle.** Les côtés
-prolongés s'arrêtent sur le plancher, et le plancher ne bouge pas : ils raccourcissent donc moins que
-les arêtes simples, voire pas du tout. C'est pourquoi la coque intérieure a six longueurs de tasseau et l'extérieure quatre.
+#### 4. Construisez les modules
 
-**Total des tasseaux :** coque extérieure 112 tasseaux (240,3 ft), coque intérieure 112 tasseaux (218,3 ft),
-cales 224 pièces (63,2 ft) — **521,8 ft linéaires**.
+1. Disposez les côtés en anneau sur un établi plat, faces extérieures vers le bas. Les cadres hexagonaux alternent côtés Hex et HexPent.
+2. Fermez chaque angle au serre-joint et vissez les vis #8 x 3 in à petite tête. Faites-le avant de poser le moindre panneau.
+3. Vérifiez : un hexagone mesure 32 3/4 in (831.8 mm) entre plats, dans les trois directions ; les cinq diagonales d'un pentagone font 30 9/16 in (777.0 mm).
+4. Posez les panneaux extérieurs sur l'établi (pas ceux des parois latérales). Là où un panneau recouvre celui du dessous, le recouvrement est de 1 in. Vissez avec les vis à tête cylindrique large à rondelle, espacées d'au plus 6 9/16 in.
 
-**Regroupez vos coupes par biseau sur l'ensemble des modules**, pas module par module.
+#### 5. Construisez le plancher
 
-#### 3. Construisez les Cadres des Modules
+La ceinture et les solives sont des 2x4 sur chant ; le plancher terminé fait 4 1/4 in d'épaisseur. Posez-le sur la remorque (boulonné) ou sur
+des patins en 2x4, puis mettez en place les deux moitiés en contreplaqué de 3/4 in.
 
-1. Construisez chaque cadre à plat
-2. Assemblez les tasseaux par les onglets et vérifiez chaque angle
-3. Fixez les assemblages avec des vis GRK
-4. Reliez les tasseaux extérieurs et intérieurs par la couche de cales. Elle donne la paroi de 5,0 in
-5. Faites un essai à blanc des modules voisins avant de les fixer
+#### 6. Levez et boulonnez
 
-#### 4. Assemblez sur le Plancher
+1. Fixez au plancher les lisses basses des parois latérales.
+2. Montez de bas en haut : parois latérales, angles, puis les hexagones et pentagones au-dessus. Étayez chacun d'eux.
+3. Boulonnez chaque joint avant de monter le module suivant : 6 boulons par joint, 37 joints. Entre deux hexagones, les têtes de boulon vont dans le module supérieur ; entre un hexagone et un pentagone, dans l'hexagone.
+4. Vissez les parois latérales et les angles au plancher.
 
-1. Construisez d'abord le plancher. C'est le plan où s'arrête chaque côté prolongé
-2. Posez les modules inférieurs (B, C, E) sur le plancher, puis montez
-3. Utilisez des supports temporaires pour maintenir les modules
-4. Travaillez par sections pour que l'ensemble reste solide
+#### 7. Portes, fenêtres à l'italienne, panneaux intérieurs
 
-**Passages d'angle :** à chacun des quatre coins intérieurs, un espace triangulaire reste au niveau du sol,
-4,671 in de haut × 3,394 in de large. C'est un passage technique vers le vide de la paroi (il accepte une
-gaine de 3 in ou un faisceau de câbles). Fermez-le avec un cache amovible. Ne le comblez pas.
+1. Encastrez les charnières piano dans le bois : 2 par porte sur le bord extérieur, 1 par fenêtre à l'italienne sur le bord supérieur.
+2. Posez les loquets, les verrous de sol et les vérins à gaz. Les portes s'ouvrent à 120°, les fenêtres à l'italienne à 90°.
+3. Posez les panneaux intérieurs depuis l'intérieur. Ils couvrent les têtes de boulon, ils se posent donc en dernier.
 
-#### 5. Posez les Panneaux
+#### 8. Empêchez l'eau d'entrer
 
-**Parement extérieur — les recouvrements évacuent l'eau :**
-- Le panneau dont le centre est le plus haut recouvre le plus bas. **Posez de bas en haut.**
-- Chaque recouvrement fait 1,5 in, comme l'épaisseur du tasseau : il repose entièrement sur le tasseau du panneau inférieur et peut y être vissé.
-- **Faites une coupure de capillarité sous chaque bord qui recouvre :** une rainure de ⅛ in de large × ⅛ in de profondeur, à 0,5 in du bord. Sans elle, l'eau remonte entre les panneaux par capillarité, quelle que soit la longueur du recouvrement.
-- Les huit faces équatoriales sont verticales. Leurs joints verticaux reçoivent un joint d'étanchéité ou un couvre-joint, pas un recouvrement.
-- Le faîte est le seul joint sans côté plus haut. Scellez-le avec un joint d'étanchéité.
-
-**Parement intérieur :**
-- Coupez-le aux dimensions du cadre intérieur
-
-**Pose :**
-1. Poncez les bords
-2. Appliquez du mastic silicone sur les bords du cadre
-3. Pressez les panneaux en place et vissez-les sur tout le périmètre
-4. Essuyez l'excédent de mastic
-
-#### 6. Protégez des Intempéries
-
-**Scellez tous les joints :**
-- Appliquez du mastic silicone sur tous les joints extérieurs
-- Portez une attention particulière aux bords des panneaux
-- Laissez durcir 24 heures
-
-**Appliquez la finition :**
-- Peignez ou scellez toutes les surfaces en bois
-- Utilisez une peinture extérieure pour un usage dehors
-- Appliquez plusieurs couches pour la durabilité
+Posez le joint bulbe autour des portes et des fenêtres à l'italienne, les bords en aluminium relevés et les gargouilles au-dessus d'elles, et scellez
+les joints indiqués dans la nomenclature. Peignez ou protégez tout le bois exposé.
 
 ### Conseils de Pro
 
-- **Regroupez par biseau** : triez le bois et regroupez les coupes par biseau, jamais par module
-- **Prenez votre temps** : La précision des angles est essentielle
-- **Faites des essais** : Assemblez les sections à blanc avant l'assemblage final
-- **Utilisez des gabarits** : Fabriquez des gabarits simples pour tenir les pièces au bon angle
-- **Travaillez à deux** : Certaines étapes sont plus faciles avec de l'aide
-- **Vérifiez les mesures** : Contrôlez chaque pièce avant de couper
+- Refendez tous les montants d'une même section en une seule fois, pour ne régler la scie qu'une fois
+- Coupez une pièce d'essai de chaque sorte et vérifiez-la contre sa voisine avant de couper la série
+- Repérez chaque pièce et chaque module au fur et à mesure : les pièces gauches et droites ne sont pas interchangeables
 
 ### Ressources
 
-- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html) - Pour calculer des angles précis
-- [Vis GRK FIN/Trim™](https://grkfasteners.ca/product/fin-trim-finishing-trim-head-screw/) - Recommandées pour une finition propre
-- [McMaster-Carr Hardware](https://www.mcmaster.com/90273A572/) - Pour la quincaillerie supplémentaire
-
-### Référence Rapide
-
-| | Valeur |
-|---|---:|
-| Diamètre extérieur | 93,700 in |
-| Longueur d'arête, extérieure / intérieure | 18,906 / 16,701 in |
-| Biseau, hexagone ↔ hexagone | 20,905° |
-| Biseau, hexagone ↔ pentagone | 18,689° |
-| Onglet, hexagone / pentagone / pointe du cerf-volant | 30° / 36° / 36° |
-| Largeur d'une moitié refendue (trait de ⅛ in) | 1,6875 in |
-| Épaisseur de paroi | 5,0 in |
-| Modules | 23 |
-| Montants 2×4 de 96 in | 36 |
-| Panneaux 4×8, ¼ in / ¾ in | 16 / 2 |
+- [Compound Miter Saw Calculator](https://jansson.us/jcompound.html)
 
 ## 📁 Structure du Projet
 
@@ -248,6 +223,9 @@ Thiosphere-Open-Source-Repo/
 ├── thiosphere-design-document.md # Documentation complète de design
 ├── Bill_of_Materials_v.0.1.csv  # Liste des matériaux
 ├── src/                         # Fichiers source
+│   ├── thiosphere.step          # STEP
+│   ├── thiosphere-cut-list.md
+│   ├── thiosphere-bom.csv
 │   ├── thiosphere_0.01.step     # Modèle CAD (format STEP)
 │   └── thiosphere-fine.stl      # Modèle 3D (format STL)
 ├── _media/                      # Images et médias
@@ -280,7 +258,7 @@ Ce projet est sous licence **Licence Hardware Open Source de CERN Version 2 - Fo
 
 - **Site Web** : [https://thiosphere.org](https://thiosphere.org)
 - **Document de Design** : [thiosphere-design-document.md](thiosphere-design-document.md)
-- **Liste des Matériaux** : [Bill_of_Materials_v.0.1.csv](Bill_of_Materials_v.0.1.csv)
+- **Liste des Matériaux** : [thiosphere-bom.csv](src/thiosphere-bom.csv)
 - **Modèles CAD** : [src/](src/)
 
 ## 🙏 Remerciements
